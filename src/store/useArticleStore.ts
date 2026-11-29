@@ -8,6 +8,7 @@ type ArticleState = {
     articles: Article[];
     addArticle: (input: { title: string; url: string; imageUrl: string | null }) => Article | null;
     deleteArticle: (id: string) => void;
+    updateNote: (id: string, note: string) => void;
     hasUrl: (url: string) => boolean;
     markAsRead: (id: string, note?: string) => void;
     setPicked: (id: string) => void;
@@ -63,6 +64,16 @@ export const useArticleStore = create<ArticleState>()(
             deleteArticle: (id: string) => {
                 set((state) => ({
                     articles: state.articles.filter((article) => article.id !== id),
+                }));
+            },
+            updateNote: (id: string, note: string) => {
+                const cleanNote = note?.trim() ? note.trim() : null;
+                set((state) => ({
+                    articles: state.articles.map((article) =>
+                        article.id === id
+                            ? { ...article, note: cleanNote }
+                            : article
+                    ),
                 }));
             },
         }),

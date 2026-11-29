@@ -48,20 +48,6 @@ export default function LibraryScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingTop: 80, paddingHorizontal: 16, paddingBottom: 120 }}
         renderItem={({ item, index }) => (
-          // <Pressable onPress={() => openArticle(item)}>
-          //   <View style={{ padding: 16 }}>
-          //     <Text style={{ fontSize: 16, fontWeight: '600' }}>{item.title}</Text>
-          //     <Text style={{ color: '#666', marginTop: 4 }}>
-          //       Added {formatDistanceToNow(new Date(item.dateAdded), { addSuffix: true })}
-          //     </Text>
-          //     {item.dateRead && (
-          //       <Text>Read</Text>
-          //     )}
-          //     {item.note && (
-          //       <Text>{item.note}</Text>
-          //     )}
-          //   </View>
-          // </Pressable>
           <ArticleCard article={item} index={index} onPress={() => openArticle(item)} onLongPress={() => confirmDelete(item)} />
         )}
         ListEmptyComponent={
@@ -73,55 +59,5 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
-  scrollView: {
-    flex: 1,
-  },
-  contentContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
-  container: {
-    maxWidth: MaxContentWidth,
-    flexGrow: 1,
-  },
-  titleContainer: {
-    gap: Spacing.three,
-    alignItems: 'center',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.six,
-  },
-  centerText: {
-    textAlign: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  linkButton: {
-    flexDirection: 'row',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.five,
-    justifyContent: 'center',
-    gap: Spacing.one,
-    alignItems: 'center',
-  },
-  sectionsWrapper: {
-    gap: Spacing.five,
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.three,
-  },
-  collapsibleContent: {
-    alignItems: 'center',
-  },
-  imageTutorial: {
-    width: '100%',
-    aspectRatio: 296 / 171,
-    borderRadius: Spacing.three,
-    marginTop: Spacing.two,
-  },
-  imageReact: {
-    width: 100,
-    height: 100,
-    alignSelf: 'center',
-  },
+  
 });

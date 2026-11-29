@@ -1,5 +1,8 @@
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { Pressable, Text, View, StyleSheet, LayoutAnimation, Alert } from 'react-native';
 import { Article } from '@/types/article';
+import { useState } from 'react';
+import { useArticleStore } from '@/store/useArticleStore';
+import { formatDistanceToNow} from 'date-fns';
 
 type ArticleCardProps = {
     article: Article;
@@ -10,16 +13,42 @@ type ArticleCardProps = {
 
 export function ArticleCard({ article, index, onPress, onLongPress }: ArticleCardProps) {
     const unread = !article.dateRead;
+    const [expanded, setExpanded] = useState(false);
+    const updateNote = useArticleStore((s) => s.updateNote);
+
+    const tabPressed = () => {
+        if (unread) return;
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        setExpanded((e) => !e);
+    }
+
+    function editNote() {
+        Alert.prompt(
+            'Edit note',
+            undefined,
+            (text) => updateNote(article.id, text),
+            'plain-text',
+            article.note ?? ''
+        );
+    }
 
     return (
         <Pressable onPress={onPress} onLongPress={onLongPress} style={styles.wrapper}>
             {unread &&
                 <View style={styles.paper} />
             }
-            <View style={styles.tab}/>
-            <View style={styles.body}>
-                <Text style={{ color: 'white', }}>{article.title}</Text>
-                <Text style={{ color: 'white', }}>{article.dateRead}</Text>
+            <Pressable style={styles.tab} onPress={tabPressed} hitSlop={12} />
+            <View style={[styles.body, expanded && styles.bodyExpanded]}>
+                <Text style={{ color: 'white', fontWeight: '600', }}>{article.title}</Text>
+                <Text style={{ color: '#e3e2e2', marginTop: 4 }}>
+                    Added {formatDistanceToNow(new Date(article.dateAdded), { addSuffix: true })}
+                </Text>
+                {expanded && !unread && (
+                    <View>
+                        <Text style={{ color: 'white', }}>{article.note ?? 'No note yet.'}</Text>
+                        <Pressable onPress={editNote}><Text style={{ color: 'white', }}>Edit</Text></Pressable>
+                    </View>
+                )}
             </View>
         </Pressable>
     );
@@ -63,5 +92,8 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 17,
         fontWeight: '600',
+    },
+    bodyExpanded: {
+        paddingBottom: 60,
     },
 });
