@@ -44,7 +44,6 @@
         }
       ],
       "expo-web-browser",
-      "expo-notifications",
       "@react-native-community/datetimepicker"
     ],
     "experiments": {
