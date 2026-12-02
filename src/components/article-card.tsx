@@ -4,6 +4,10 @@ import { useState } from 'react';
 import { useArticleStore } from '@/store/useArticleStore';
 import { formatDistanceToNow} from 'date-fns';
 
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+
 type ArticleCardProps = {
     article: Article;
     index: number;
@@ -15,6 +19,7 @@ export function ArticleCard({ article, index, onPress, onLongPress }: ArticleCar
     const unread = !article.dateRead;
     const [expanded, setExpanded] = useState(false);
     const updateNote = useArticleStore((s) => s.updateNote);
+    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
     const tabPressed = () => {
         if (unread) return;
@@ -31,6 +36,8 @@ export function ArticleCard({ article, index, onPress, onLongPress }: ArticleCar
             article.note ?? ''
         );
     }
+
+    if (!fontsLoaded) return null;
 
     return (
         <Pressable onPress={onPress} onLongPress={onLongPress} style={styles.wrapper}>

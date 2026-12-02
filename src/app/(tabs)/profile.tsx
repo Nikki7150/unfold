@@ -3,9 +3,13 @@ import { useArticleStore } from '@/store/useArticleStore';
 import { getStreak } from '@/utils/streak';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useSettingsStore } from '@/store/useSettingsStore';
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 
 export default function ProfileScreen() {
     const articles = useArticleStore((s) => s.articles);
+    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
     const streak = getStreak(articles);
     const totalRead = articles.filter((article) => article.dateRead).length;
@@ -16,6 +20,8 @@ export default function ProfileScreen() {
     const setReminderTime = useSettingsStore((s) => s.setReminderTime);
     const pickerValue = new Date();
     pickerValue.setHours(reminderHour, reminderMinute, 0, 0);
+
+    if (!fontsLoaded) return null;
 
     return (
         <View style={{ flex: 1, paddingTop: 80, paddingHorizontal: 20 }}>

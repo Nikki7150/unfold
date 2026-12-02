@@ -9,11 +9,16 @@ import { useOpenArticle } from '@/hooks/useOpenArticle';
 import { ArticleCard } from '@/components/article-card';
 import { ThemedText } from '@/components/themed-text';
 
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+
 export default function LibraryScreen() {
   const articles = useArticleStore((s) => s.articles);
   const markAsRead = useArticleStore((s) => s.markAsRead);
   const deleteArticle = useArticleStore((s) => s.deleteArticle);
   const openArticle = useOpenArticle();
+  const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
   const sortedArticles = [...articles].sort((a, b) => 
     b.dateAdded.localeCompare(a.dateAdded)
@@ -39,6 +44,8 @@ export default function LibraryScreen() {
       },
     ]);
   }
+
+  if (!fontsLoaded) return null;
 
   return (
     <View style={{ flex: 1, paddingTop: 60 }}>
