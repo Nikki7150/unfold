@@ -12,6 +12,7 @@ import { ThemedText } from '@/components/themed-text';
 import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+import { Palette } from '@/constants/palette';
 
 export default function LibraryScreen() {
   const articles = useArticleStore((s) => s.articles);
@@ -48,17 +49,17 @@ export default function LibraryScreen() {
   if (!fontsLoaded) return null;
 
   return (
-    <View style={{ flex: 1, paddingTop: 60 }}>
-      <ThemedText type='title'>Library</ThemedText>
+    <View style={styles.libraryView}>
+      <Text style={styles.libraryHeading}>Library</Text>
       <FlatList
         data={sortedArticles}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={{ paddingTop: 80, paddingHorizontal: 16, paddingBottom: 120 }}
+        contentContainerStyle={styles.libraryList}
         renderItem={({ item, index }) => (
           <ArticleCard article={item} index={index} onPress={() => openArticle(item)} onLongPress={() => confirmDelete(item)} />
         )}
         ListEmptyComponent={
-          <Text>Nothing saved yet. Share some Substack articles!</Text>
+          <Text style={styles.libraryEmptyText}>Nothing saved yet. Share some Substack articles!</Text>
         }
       />
     </View>
@@ -66,5 +67,26 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
-  
+  libraryView: {
+    padding: 10,
+    flex: 1, 
+    paddingTop: 60,
+    backgroundColor: Palette.darkGreen,
+  },
+  libraryHeading: {
+    fontFamily: 'BethEllen_400Regular',
+    lineHeight: 100,
+    fontSize: 48,
+    color: Palette.lightGreen,
+  },
+  libraryList: {
+    paddingTop: 50, 
+    paddingHorizontal: 16, 
+    paddingBottom: 120,
+  },
+  libraryEmptyText: {
+    fontFamily: 'GrapeNuts_400Regular',
+    fontSize: 25,
+    textAlign: 'center'
+  }
 });

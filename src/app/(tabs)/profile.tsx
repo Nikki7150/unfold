@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useArticleStore } from '@/store/useArticleStore';
 import { getStreak } from '@/utils/streak';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -43,3 +43,11 @@ export default function ProfileScreen() {
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        flexDirection: 'row',
+    },
+});
