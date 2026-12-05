@@ -1,5 +1,4 @@
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { isSameDay } from 'date-fns';
 import { useArticleStore } from '@/store/useArticleStore';
@@ -10,6 +9,8 @@ import { getStreak } from '@/utils/streak';
 import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+import { Palette } from '@/constants/palette';
+import { format } from 'date-fns';
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -58,8 +59,14 @@ export default function HomeScreen() {
 
   if (!fontsLoaded) return null;
 
+  const today = new Date();
+  const day = format(today, 'EEEE');
+  const date = format(today, 'MMMM d')
+
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
+    <View style={styles.indexContainer}>
+      <Text style={styles.dateText}>{day}</Text>
+      <Text style={styles.indexTitle}>{date}</Text>
       {content}
       <Text>{streak}-day streak. You're on Fire!</Text>
     </View>
@@ -67,9 +74,24 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
+  indexContainer: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    justifyContent: 'flex-start', 
+    alignItems: 'flex-start', 
+    padding: 20,
+    paddingTop: 80,
+    backgroundColor: Palette.lightGreen,
   },
+  dateText: {
+    color: Palette.black,
+    fontFamily: 'GrapeNuts_400Regular',
+    fontSize: 20,
+    textTransform: 'uppercase',
+  },
+  indexTitle: {
+    color: Palette.darkGreen,
+    fontFamily: 'BethEllen_400Regular',
+    fontSize: 40,
+    lineHeight: 70,
+  }
 });
