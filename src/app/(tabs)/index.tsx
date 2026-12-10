@@ -11,6 +11,8 @@ import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
 import { format } from 'date-fns';
+import { Background } from '@/components/background';
+import { GlassCard } from '@/components/glass-card';
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -42,15 +44,17 @@ export default function HomeScreen() {
   } else if (readToday) {
     content = <Text>You've read today's article. See you tomorrow!</Text>;
   } else if (!hasUnread) {
-    if (articles.length !== 0) {
+    if (articles.length === 0) {
       content = <Text>Nothing saved yet</Text>;
     } else {
       content = <Text>You've read everything</Text>;
     }
   } else {
     content = (
-      <Pressable onPress={handlePick}>
-        <Text>Pick today's read</Text>
+      <Pressable onPress={handlePick} style={{ width: '100%' }}>
+        <GlassCard style={styles.pickReadButton}>
+          <Text style={styles.pickButtonText}>Pick today's read</Text>
+        </GlassCard>
       </Pressable>
     );
   }
@@ -65,10 +69,16 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.indexContainer}>
+      <Background />
       <Text style={styles.dateText}>{day}</Text>
       <Text style={styles.indexTitle}>{date}</Text>
       {content}
       <Text>{streak}-day streak. You're on Fire!</Text>
+      <Pressable style={{ width: '100%', }}>
+        <GlassCard style={styles.pickReadButton}>
+          <Text style={styles.pickButtonText}>Pick today's read</Text>
+        </GlassCard>
+      </Pressable>
     </View>
   );
 }
@@ -79,13 +89,13 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start', 
     alignItems: 'flex-start', 
     padding: 20,
-    paddingTop: 80,
-    backgroundColor: Palette.lightGreen,
+    paddingTop: 60,
   },
+  
   dateText: {
-    color: Palette.black,
-    fontFamily: 'GrapeNuts_400Regular',
-    fontSize: 20,
+    color: Palette.darkerGreen,
+    fontFamily: 'BethEllen_400Regular',
+    fontSize: 15,
     textTransform: 'uppercase',
   },
   indexTitle: {
@@ -93,5 +103,15 @@ const styles = StyleSheet.create({
     fontFamily: 'BethEllen_400Regular',
     fontSize: 40,
     lineHeight: 70,
-  }
+  },
+  pickReadButton: {
+    padding: 24,
+    borderRadius: 24,
+    width: '100%',
+  },
+  pickButtonText: {
+    textAlign: 'center',
+    fontFamily: 'GiveYouGlory_400Regular',
+    fontSize: 30,
+  },
 });
