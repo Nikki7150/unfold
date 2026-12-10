@@ -2,7 +2,6 @@ import { View, StyleSheet, ViewProps } from 'react-native';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 
 export function GlassCard({ style, children }: ViewProps) {
-    console.log('glass available:', isLiquidGlassAvailable());
     if (isLiquidGlassAvailable()) {
         return (
         <GlassView glassEffectStyle="clear" tintColor="rgba(170, 175, 172, 0.09)" isInteractive style={style}>

@@ -31,3 +31,10 @@ export function getStreak(articles: Article[], today: Date = new Date()): number
     }
     return streak;
 }
+
+export function getCircleCount(streak: number): number {
+    if (streak <= 0) {
+        return 0;
+    }
+    return ((streak - 1) % 7) + 1;
+}

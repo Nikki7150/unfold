@@ -1,18 +1,21 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { isSameDay } from 'date-fns';
-import { useArticleStore } from '@/store/useArticleStore';
-import { getTodaysPick, pickArticle } from '@/utils/pickArticle';
-import { useOpenArticle } from '@/hooks/useOpenArticle';
-import { getStreak } from '@/utils/streak';
+import { useOpenArticle } from "@/hooks/useOpenArticle";
+import { useArticleStore } from "@/store/useArticleStore";
+import { getTodaysPick, pickArticle } from "@/utils/pickArticle";
+import { getCircleCount, getStreak } from "@/utils/streak";
+import { isSameDay } from "date-fns";
 
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
-import { Palette } from '@/constants/palette';
-import { format } from 'date-fns';
-import { Background } from '@/components/background';
-import { GlassCard } from '@/components/glass-card';
+import { Background } from "@/components/background";
+import { GlassCard } from "@/components/glass-card";
+import { Palette } from "@/constants/palette";
+import { useSettingsStore } from "@/store/useSettingsStore";
+import { BethEllen_400Regular, useFonts } from "@expo-google-fonts/beth-ellen";
+import { GiveYouGlory_400Regular } from "@expo-google-fonts/give-you-glory";
+import { GrapeNuts_400Regular } from "@expo-google-fonts/grape-nuts";
+import { format } from "date-fns";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState, useEffect } from "react";
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -20,10 +23,37 @@ export default function HomeScreen() {
   const openArticle = useOpenArticle();
   const todaysPick = getTodaysPick(articles);
   const hasUnread = articles.some((a) => !a.dateRead);
+  const streak = getStreak(articles);
+  const lastShownStreak = useSettingsStore((s) => s.lastShownStreak);
+  const setLastShownStreak = useSettingsStore((s) => s.setLastShownStreak);
+  const updateLongestStreak = useSettingsStore((s) => s.updateLongestStreak);
   const readToday = articles.some(
-    (a) => a.dateRead && isSameDay(new Date(a.dateRead), new Date())
+    (a) => a.dateRead && isSameDay(new Date(a.dateRead), new Date()),
   );
-  const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
+  const [fontsLoaded] = useFonts({
+    BethEllen_400Regular,
+    GiveYouGlory_400Regular,
+    GrapeNuts_400Regular,
+  });
+  const [fromStreak, setFromStreak] = useState(lastShownStreak);
+  const [hydrated, setHydrated] = useState(useSettingsStore.persist.hasHydrated());
+
+  useEffect(() => 
+    useSettingsStore.persist.onFinishHydration(() => setHydrated(true)),
+    [],
+  )
+
+  const [counts, setCounts] = useState<{ from: number; to: number } | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!hydrated) return;
+      const previous = useSettingsStore.getState().lastShownStreak;
+      setCounts({ from: getCircleCount(previous), to: getCircleCount(streak) });
+      updateLongestStreak(streak);
+      setFromStreak(lastShownStreak);
+    }, [hydrated, streak, updateLongestStreak, setLastShownStreak]),
+  );
 
   function handlePick() {
     const chosen = pickArticle(articles);
@@ -35,7 +65,9 @@ export default function HomeScreen() {
     content = (
       <>
         <Text>Today's read</Text>
-        <Text style={{ fontSize: 20, fontWeight: '600' }}>{todaysPick.title}</Text>
+        <Text style={{ fontSize: 20, fontWeight: "600" }}>
+          {todaysPick.title}
+        </Text>
         <Pressable onPress={() => openArticle(todaysPick)}>
           <Text>Read it</Text>
         </Pressable>
@@ -51,7 +83,7 @@ export default function HomeScreen() {
     }
   } else {
     content = (
-      <Pressable onPress={handlePick} style={{ width: '100%' }}>
+      <Pressable onPress={handlePick} style={{ width: "100%" }}>
         <GlassCard style={styles.pickReadButton}>
           <Text style={styles.pickButtonText}>Pick today's read</Text>
         </GlassCard>
@@ -59,13 +91,11 @@ export default function HomeScreen() {
     );
   }
 
-  const streak = getStreak(articles);
-
   if (!fontsLoaded) return null;
 
   const today = new Date();
-  const day = format(today, 'EEEE');
-  const date = format(today, 'MMMM d')
+  const day = format(today, "EEEE");
+  const date = format(today, "MMMM d");
 
   return (
     <View style={styles.indexContainer}>
@@ -74,11 +104,11 @@ export default function HomeScreen() {
       <Text style={styles.indexTitle}>{date}</Text>
       {content}
       <Text>{streak}-day streak. You're on Fire!</Text>
-      <Pressable style={{ width: '100%', }}>
-        <GlassCard style={styles.pickReadButton}>
-          <Text style={styles.pickButtonText}>Pick today's read</Text>
-        </GlassCard>
-      </Pressable>
+      <View style={styles.streakContainer}>
+        <Text>Your Streak</Text>
+        <View style={styles.streaksRow}></View>
+        <Text>{getCircleCount(streak)} / 7</Text>
+      </View>
     </View>
   );
 }
@@ -86,32 +116,36 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   indexContainer: {
     flex: 1,
-    justifyContent: 'flex-start', 
-    alignItems: 'flex-start', 
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
     padding: 20,
     paddingTop: 60,
+    gap: 10,
   },
-  
+
   dateText: {
     color: Palette.darkerGreen,
-    fontFamily: 'BethEllen_400Regular',
+    fontFamily: "BethEllen_400Regular",
     fontSize: 15,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   indexTitle: {
-    color: Palette.darkGreen,
-    fontFamily: 'BethEllen_400Regular',
+    color: Palette.lightGreen,
+    fontFamily: "BethEllen_400Regular",
     fontSize: 40,
     lineHeight: 70,
   },
   pickReadButton: {
     padding: 24,
     borderRadius: 24,
-    width: '100%',
+    width: "100%",
   },
   pickButtonText: {
-    textAlign: 'center',
-    fontFamily: 'GiveYouGlory_400Regular',
+    textAlign: "center",
+    fontFamily: "GiveYouGlory_400Regular",
     fontSize: 30,
+    color: Palette.white,
   },
+  streakContainer: {},
+  streaksRow: {},
 });
