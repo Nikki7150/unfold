@@ -8,6 +8,7 @@ import { isSameDay } from "date-fns";
 
 import { Background } from "@/components/background";
 import { GlassCard } from "@/components/glass-card";
+import { StreakCircles } from "@/components/streak-circles";
 import { Palette } from "@/constants/palette";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { BethEllen_400Regular, useFonts } from "@expo-google-fonts/beth-ellen";
@@ -15,7 +16,7 @@ import { GiveYouGlory_400Regular } from "@expo-google-fonts/give-you-glory";
 import { GrapeNuts_400Regular } from "@expo-google-fonts/grape-nuts";
 import { format } from "date-fns";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -36,23 +37,27 @@ export default function HomeScreen() {
     GrapeNuts_400Regular,
   });
   const [fromStreak, setFromStreak] = useState(lastShownStreak);
-  const [hydrated, setHydrated] = useState(useSettingsStore.persist.hasHydrated());
+  const [hydrated, setHydrated] = useState(
+    useSettingsStore.persist.hasHydrated(),
+  );
+  const [circles, setCircles] = useState<{ initial: number; count: number } | null>(null);
 
-  useEffect(() => 
-    useSettingsStore.persist.onFinishHydration(() => setHydrated(true)),
+  useEffect(
+    () => useSettingsStore.persist.onFinishHydration(() => setHydrated(true)),
     [],
-  )
-
-  const [counts, setCounts] = useState<{ from: number; to: number } | null>(null);
+  );
 
   useFocusEffect(
     useCallback(() => {
       if (!hydrated) return;
-      const previous = useSettingsStore.getState().lastShownStreak;
-      setCounts({ from: getCircleCount(previous), to: getCircleCount(streak) });
+      useSettingsStore.getState().setLastShownStreak(5);
+      const prev = getCircleCount(useSettingsStore.getState().lastShownStreak);
+      const next = getCircleCount(streak);
+      setCircles((c) => ({ initial: c ? c.initial : prev, count: next }));
       updateLongestStreak(streak);
-      setFromStreak(lastShownStreak);
-    }, [hydrated, streak, updateLongestStreak, setLastShownStreak]),
+      
+      setLastShownStreak(streak);
+    }, [hydrated, streak, updateLongestStreak]),
   );
 
   function handlePick() {
@@ -106,7 +111,7 @@ export default function HomeScreen() {
       <Text>{streak}-day streak. You're on Fire!</Text>
       <View style={styles.streakContainer}>
         <Text>Your Streak</Text>
-        <View style={styles.streaksRow}></View>
+        {circles && <StreakCircles initialCount={circles.initial} count={circles.count} />}
         <Text>{getCircleCount(streak)} / 7</Text>
       </View>
     </View>
