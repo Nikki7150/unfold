@@ -17,18 +17,29 @@ const GLYPH = 18;
 
 function FlameCircle({ id, filled, startFilled, delay, duration }: { id: string; filled: boolean; startFilled: boolean; delay: number; duration: number }) {
     const progress = useSharedValue(startFilled? 1 : 0);
+    const pop = useSharedValue(startFilled ? 1 : 0);
     const flicker = useSharedValue(1);
     useEffect(() => {
         const target = filled ? 1 : 0;
         progress.value = withDelay(delay, withTiming(target, { duration, easing: filled ? Easing.out(Easing.quad) : Easing.in(Easing.quad) }));
         if (filled) {
-            // TODO 1: spring `pop` to 1, starting late in the fill (delay + duration * 0.6)
-            // TODO 2: once popped, loop `flicker` gently between about 0.94 and 1.06
+            pop.value = withDelay(delay + duration * 0.6, withSpring(1));
+            flicker.value = withDelay(delay + duration * 0.6, withRepeat(withSequence(
+                withTiming(1.06, { duration: 700, easing: Easing.inOut(Easing.sin) }),
+                withTiming(0.94, { duration: 700, easing: Easing.inOut(Easing.sin) }),
+            ), -1, true));
         } else {
-            // TODO 3: stop the flicker, then shrink `pop` to 0 quickly, starting at `delay`
+            cancelAnimation(flicker);
+            pop.value = withDelay(delay, withTiming(0, { duration: 150 }));
         }
     }, [filled, delay, progress, duration]);
-    
+    const glyphStyle = useAnimatedStyle(() => ({
+        opacity: pop.value,
+        transform: [
+            { scale: pop.value * flicker.value },
+            { rotate: `${(flicker.value - 1) * 40}deg` },
+        ],
+    }));
     const animatedProps = useAnimatedProps(() => {
         const height = progress.value * 2 * R;
         return {
@@ -36,16 +47,30 @@ function FlameCircle({ id, filled, startFilled, delay, duration }: { id: string;
             height,
         };
     });
+    const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
     return (
-        <Svg width={SIZE} height={SIZE}>
-            <Defs>
-                <ClipPath id={id}>
-                    <Circle cx={SIZE/2} cy={SIZE/2} r={R} />
-                </ClipPath>
-            </Defs>
-            <AnimatedRect x={0} width={SIZE} fill="#F28C28" clipPath={`url(#${id})`} animatedProps={animatedProps} />
-            <Circle cx={SIZE/2} cy={SIZE/2} r={R} stroke="#12301A" strokeWidth={2} fill="none" />
-        </Svg>
+        <View style={{ width: SIZE, height: SIZE }}>
+            <Svg width={SIZE} height={SIZE}>
+                <Defs>
+                    <ClipPath id={id}>
+                        <Circle cx={SIZE/2} cy={SIZE/2} r={R} />
+                    </ClipPath>
+                </Defs>
+                <AnimatedRect x={0} width={SIZE} fill="#F28C28" clipPath={`url(#${id})`} animatedProps={animatedProps} />
+                <Circle cx={SIZE/2} cy={SIZE/2} r={R} stroke="#12301A" strokeWidth={2} fill="none" />
+            </Svg>
+        <Animated.View
+            pointerEvents="none"
+            style={[
+                { position: "absolute", left: (SIZE - GLYPH) / 2, top: (SIZE - GLYPH) / 2, width: GLYPH, height: GLYPH },
+                glyphStyle,
+            ]}
+            >
+                <Svg width={GLYPH} height={GLYPH} viewBox="0 0 24 24">
+                    <Path d={FLAME_PATH} fill="#FFE9A8" />
+                </Svg>
+            </Animated.View>
+        </View>
     );
 }
 
