@@ -1,4 +1,4 @@
-import { Pressable, Text, View, StyleSheet, LayoutAnimation, Alert } from 'react-native';
+import { Pressable, Text, View, StyleSheet, LayoutAnimation, Alert, StyleProp, ViewStyle } from 'react-native';
 import { ImageBackground } from 'expo-image';
 import { Article } from '@/types/article';
 import { useState } from 'react';
@@ -14,10 +14,11 @@ type ArticleCardProps = {
     article: Article;
     index: number;
     onPress: () => void;
-    onLongPress: () => void;
+    onLongPress?: () => void;
+    style?: StyleProp<ViewStyle>;
 };
 
-export function ArticleCard({ article, index, onPress, onLongPress }: ArticleCardProps) {
+export function ArticleCard({ article, index, onPress, onLongPress, style }: ArticleCardProps) {
     const unread = !article.dateRead;
     const [expanded, setExpanded] = useState(false);
     const updateNote = useArticleStore((s) => s.updateNote);
@@ -42,7 +43,7 @@ export function ArticleCard({ article, index, onPress, onLongPress }: ArticleCar
     if (!fontsLoaded) return null;
 
     return (
-        <Pressable onPress={onPress} onLongPress={onLongPress} style={styles.wrapper}>
+        <Pressable onPress={onPress} onLongPress={onLongPress} style={[styles.wrapper, style]}>
             {unread &&
                 <View style={styles.paper} />
             }

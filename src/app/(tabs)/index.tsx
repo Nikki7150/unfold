@@ -17,6 +17,7 @@ import { GrapeNuts_400Regular } from "@expo-google-fonts/grape-nuts";
 import { format } from "date-fns";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
+import { ArticleCard } from "@/components/article-card";
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -69,13 +70,15 @@ export default function HomeScreen() {
   if (todaysPick) {
     content = (
       <>
-        <Text>Today's read</Text>
-        <Text style={{ fontSize: 20, fontWeight: "600" }}>
-          {todaysPick.title}
-        </Text>
-        <Pressable onPress={() => openArticle(todaysPick)}>
-          <Text>Read it</Text>
-        </Pressable>
+        <GlassCard style={styles.pickReadButton}>
+          <Text style={styles.pickButtonText}>Today's read</Text>
+          <ArticleCard
+            article={todaysPick}
+            index={0}
+            onPress={() => openArticle(todaysPick)}
+            style={{ marginTop: 0 }}
+          />
+        </GlassCard>
       </>
     );
   } else if (readToday) {
@@ -153,4 +156,9 @@ const styles = StyleSheet.create({
   },
   streakContainer: {},
   streaksRow: {},
+  pickTitle: { 
+    fontSize: 20, 
+    fontWeight: "600",
+    fontFamily: "BethEllen_400Regular",
+  }
 });

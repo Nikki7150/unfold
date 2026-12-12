@@ -2,6 +2,7 @@ import { View } from "react-native";
 import Animated, { useSharedValue, useAnimatedProps, withTiming, withDelay, Easing, useAnimatedStyle, withSpring, withRepeat, withSequence, cancelAnimation } from "react-native-reanimated";
 import Svg, { Circle, ClipPath, Defs, Rect, Path } from "react-native-svg";
 import { useEffect, useState } from "react";
+import { Palette } from "@/constants/palette";
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const SIZE = 36;
@@ -71,8 +72,8 @@ function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: 
                         <Circle cx={SIZE/2} cy={SIZE/2} r={R} />
                     </ClipPath>
                 </Defs>
-                <AnimatedRect x={0} width={SIZE} fill="#F28C28" clipPath={`url(#${id})`} animatedProps={animatedProps} />
-                <Circle cx={SIZE/2} cy={SIZE/2} r={R} stroke="#12301A" strokeWidth={2} fill="none" />
+                <AnimatedRect x={0} width={SIZE} fill={Palette.lightGreen} clipPath={`url(#${id})`} animatedProps={animatedProps} />
+                <Circle cx={SIZE/2} cy={SIZE/2} r={R} stroke={Palette.darkerGreen} strokeWidth={2} fill="none" />
             </Svg>
         <Animated.View
             pointerEvents="none"
@@ -82,7 +83,7 @@ function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: 
             ]}
             >
                 <Svg width={GLYPH} height={GLYPH} viewBox="0 0 24 24">
-                    <Path d={FLAME_PATH} fill="#FFE9A8" />
+                    <Path d={FLAME_PATH} fill={Palette.yellow} />
                 </Svg>
             </Animated.View>
         </View>
