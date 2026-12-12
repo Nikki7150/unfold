@@ -15,24 +15,40 @@ const FLAME_PATH =
     "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z";
 const GLYPH = 18;
 
-function FlameCircle({ id, filled, startFilled, delay, duration }: { id: string; filled: boolean; startFilled: boolean; delay: number; duration: number }) {
+function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: string; index: number; filled: boolean; startFilled: boolean; delay: number; duration: number }) {
     const progress = useSharedValue(startFilled? 1 : 0);
     const pop = useSharedValue(startFilled ? 1 : 0);
     const flicker = useSharedValue(1);
     useEffect(() => {
         const target = filled ? 1 : 0;
-        progress.value = withDelay(delay, withTiming(target, { duration, easing: filled ? Easing.out(Easing.quad) : Easing.in(Easing.quad) }));
+        progress.value = withDelay(
+            delay,
+            withTiming(target, { duration, easing: filled ? Easing.out(Easing.quad) : Easing.in(Easing.quad) }),
+        );
+        cancelAnimation(flicker);
+        flicker.value = 1;
         if (filled) {
-            pop.value = withDelay(delay + duration * 0.6, withSpring(1));
-            flicker.value = withDelay(delay + duration * 0.6, withRepeat(withSequence(
-                withTiming(1.06, { duration: 700, easing: Easing.inOut(Easing.sin) }),
-                withTiming(0.94, { duration: 700, easing: Easing.inOut(Easing.sin) }),
-            ), -1, true));
+            pop.value = withDelay(delay + duration * 0.6, withSpring(1, { damping: 7, stiffness: 160 }));
+            const sway = 600 + index * 70;
+            flicker.value = withDelay(
+                delay + duration * 0.6,
+                withRepeat(
+                    withSequence(
+                        withTiming(1.06, { duration: sway, easing: Easing.inOut(Easing.sin) }),
+                        withTiming(0.94, { duration: sway, easing: Easing.inOut(Easing.sin) }),
+                    ),
+                    -1,
+                    true,
+                ),
+            );
         } else {
-            cancelAnimation(flicker);
             pop.value = withDelay(delay, withTiming(0, { duration: 150 }));
         }
-    }, [filled, delay, progress, duration]);
+        return () => {
+            cancelAnimation(flicker);
+            cancelAnimation(pop);
+        };
+    }, [filled, delay, duration, index, progress, pop, flicker]);
     const glyphStyle = useAnimatedStyle(() => ({
         opacity: pop.value,
         transform: [
@@ -47,7 +63,6 @@ function FlameCircle({ id, filled, startFilled, delay, duration }: { id: string;
             height,
         };
     });
-    const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
     return (
         <View style={{ width: SIZE, height: SIZE }}>
             <Svg width={SIZE} height={SIZE}>
@@ -90,6 +105,7 @@ export function StreakCircles({ count, initialCount }: { count: number; initialC
                 return (
                 <FlameCircle
                     key={i}
+                    index={i}
                     id={`clip${i}`}
                     filled={i < count}
                     startFilled={i < initialCount}
