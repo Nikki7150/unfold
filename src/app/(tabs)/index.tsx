@@ -111,11 +111,9 @@ export default function HomeScreen() {
       <Text style={styles.dateText}>{day}</Text>
       <Text style={styles.indexTitle}>{date}</Text>
       {content}
-      <Text>{streak}-day streak. You're on Fire!</Text>
       <View style={styles.streakContainer}>
-        <Text>Your Streak</Text>
+        <Text style={styles.streakText}>Your Streak - {getCircleCount(streak)} out of 7 days read</Text>
         {circles && <StreakCircles initialCount={circles.initial} count={circles.count} />}
-        <Text>{getCircleCount(streak)} / 7</Text>
       </View>
     </View>
   );
@@ -154,11 +152,21 @@ const styles = StyleSheet.create({
     fontSize: 30,
     color: Palette.white,
   },
-  streakContainer: {},
-  streaksRow: {},
   pickTitle: { 
     fontSize: 20, 
     fontWeight: "600",
     fontFamily: "BethEllen_400Regular",
-  }
+  },
+  streakText: {
+    textAlign: "center",
+    fontFamily: "GrapeNuts_400Regular",
+    fontSize: 25,
+    color: Palette.lightGreen,
+  },
+  streakContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    padding: 10,
+    gap: 5,
+  },
 });
