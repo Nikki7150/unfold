@@ -6,6 +6,7 @@ import { useSettingsStore } from '@/store/useSettingsStore';
 import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+import { Palette } from '@/constants/palette';
 
 export default function ProfileScreen() {
     const articles = useArticleStore((s) => s.articles);
@@ -24,30 +25,38 @@ export default function ProfileScreen() {
     if (!fontsLoaded) return null;
 
     return (
-        <View style={{ flex: 1, paddingTop: 80, paddingHorizontal: 20 }}>
-        <Text style={{ fontSize: 28, fontWeight: '700' }}>Profile</Text>
-        <Text>Current streak: {streak}</Text>
-        <Text>Articles read: {totalRead}</Text>
-        <Text>Saved but unread: {savedUnread}</Text>
-        <Text>Daily Reminder</Text>
-        <DateTimePicker
-            value={pickerValue}
-            mode='time'
-            display='compact'
-            onValueChange={(event, date) => {
-                if (date) {
-                    setReminderTime(date.getHours(), date.getMinutes());
-                }
-            }}
-        />
+        <View style={styles.profileView}>
+            <Text style={styles.profileHeading}>Profile</Text>
+            <Text>Current streak: {streak}</Text>
+            <Text>Articles read: {totalRead}</Text>
+            <Text>Saved but unread: {savedUnread}</Text>
+            <Text>Daily Reminder</Text>
+            <DateTimePicker
+                value={pickerValue}
+                mode='time'
+                display='compact'
+                onValueChange={(event, date) => {
+                    if (date) {
+                        setReminderTime(date.getHours(), date.getMinutes());
+                    }
+                }}
+            />
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        flexDirection: 'row',
+    profileView: {
+        padding: 20,
+        flex: 1, 
+        paddingTop: 60,
+        backgroundColor: Palette.lightGreen,
     },
+    profileHeading: {
+        fontFamily: 'BethEllen_400Regular',
+        lineHeight: 100,
+        fontSize: 48,
+        color: Palette.darkGreen,
+    },
+    
 });

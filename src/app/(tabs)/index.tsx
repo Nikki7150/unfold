@@ -128,7 +128,6 @@ const styles = StyleSheet.create({
     paddingTop: 60,
     gap: 10,
   },
-
   dateText: {
     color: Palette.darkerGreen,
     fontFamily: "BethEllen_400Regular",

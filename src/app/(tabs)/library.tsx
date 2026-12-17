@@ -68,7 +68,7 @@ export default function LibraryScreen() {
 
 const styles = StyleSheet.create({
   libraryView: {
-    padding: 10,
+    padding: 20,
     flex: 1, 
     paddingTop: 60,
     backgroundColor: Palette.darkGreen,
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     fontFamily: 'BethEllen_400Regular',
     lineHeight: 100,
     fontSize: 48,
-    color: Palette.lightGreen,
+    color: Palette.darkerGreen,
   },
   libraryList: {
     paddingTop: 50, 
