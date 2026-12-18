@@ -10,6 +10,7 @@ import { Palette } from '@/constants/palette';
 import { GlassCard } from '@/components/glass-card';
 import { StreakCircles } from '@/components/streak-circles';
 import { useState } from 'react';
+import { Background } from '@/components/background';
 
 export default function ProfileScreen() {
     const articles = useArticleStore((s) => s.articles);
@@ -30,17 +31,23 @@ export default function ProfileScreen() {
 
     return (
         <View style={styles.profileView}>
+            <Background 
+                base={Palette.lightGreen}
+                light={Palette.darkerGreen}
+                lightSoft={Palette.darkGreen}
+                shadow={Palette.lightGreen}
+            />
             <Text style={styles.profileHeading}>Profile</Text>
             <GlassCard style={styles.streakContainer}>
                 <View style={styles.streakTopRow}>
                     <View>
-                        <Text style={{ fontSize: 64, lineHeight: 60, fontFamily: 'GrapeNuts_400Regular', }}>{streak}</Text>
-                        <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>day streak</Text>
+                        <Text style={{ fontSize: 64, lineHeight: 60, fontFamily: 'GrapeNuts_400Regular', color: Palette.darkerGreen, }}>{streak}</Text>
+                        <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.black, }}>day streak</Text>
                     </View>
-                    <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: 'rgba(247, 243, 234, 0.49)', fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
+                    <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
                 </View>
                 <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
-                <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 17, }}>{7 - streak} more days to fill the row</Text>
+                <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 17, color: Palette.yellow, }}>{7 - streak} more days to fill the row</Text>
             </GlassCard>
             <View style={styles.statsContainer}>
                 <GlassCard style={styles.statsColumn}>
@@ -59,18 +66,24 @@ export default function ProfileScreen() {
                 <Text>Note</Text>
             </GlassCard>
             <GlassCard style={styles.settingsConst}>
-                <Text>Daily Reminder</Text>
-                <DateTimePicker
-                    value={pickerValue}
-                    mode='time'
-                    display='compact'
-                    onValueChange={(_event, date) => {
-                        if (date) {
-                            setReminderTime(date.getHours(), date.getMinutes());
-                        }
-                    }}
-                />
+                <View style={styles.settingsColumn}>
+                    <Text style={styles.settingsHeading}>Daily Reminder</Text>
+                    <DateTimePicker
+                        value={pickerValue}
+                        mode='time'
+                        display='compact'
+                        onValueChange={(_event, date) => {
+                            if (date) {
+                                setReminderTime(date.getHours(), date.getMinutes());
+                            }
+                        }}
+                    />
+                </View>
                 <View style={styles.horizontal}></View>
+                <View style={styles.settingsColumn}>
+                    <Text style={styles.settingsHeading}>Streak Freeze</Text>
+                    <Text style={styles.settingsContent}> left this week</Text>
+                </View>
             </GlassCard>
         </View>
     );
@@ -117,11 +130,13 @@ const styles = StyleSheet.create({
     statsHeading: {
         fontFamily: 'GrapeNuts_400Regular',
         fontSize: 20,
+        color: Palette.darkerGreen,
     },
     statsContent: {
         fontFamily: 'GiveYouGlory_400Regular',
         fontSize: 40,
         lineHeight: 50,
+        color: Palette.yellow,
     },
     latestNoteCont: {
         padding: 20,
@@ -139,6 +154,21 @@ const styles = StyleSheet.create({
         height: 1,
         width: '100%',
         backgroundColor: 'white',
-        marginVertical: 10,
+    },
+    settingsColumn: {
+        display: 'flex', 
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    settingsHeading: {
+        fontFamily: 'GrapeNuts_400Regular',
+        fontSize: 20,
+        color: Palette.white,
+    },
+    settingsContent: {
+        fontFamily: 'GrapeNuts_400Regular',
+        fontSize: 17,
+        color: Palette.darkerGreen,
     },
 });

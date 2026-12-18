@@ -13,6 +13,7 @@ import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
+import { Background } from '@/components/background';
 
 export default function LibraryScreen() {
   const articles = useArticleStore((s) => s.articles);
@@ -50,6 +51,12 @@ export default function LibraryScreen() {
 
   return (
     <View style={styles.libraryView}>
+      <Background 
+        base={Palette.darkGreen}
+        light={Palette.darkerGreen}
+        lightSoft={Palette.darkGreen}
+        shadow={Palette.lightGreen}
+      />
       <Text style={styles.libraryHeading}>Library</Text>
       <FlatList
         data={sortedArticles}

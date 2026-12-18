@@ -107,7 +107,12 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.indexContainer}>
-      <Background />
+      <Background 
+        base={Palette.darkerGreen}
+        light={Palette.darkGreen}
+        lightSoft={Palette.lightGreen}
+        shadow={Palette.darkerGreen}
+      />
       <Text style={styles.dateText}>{day}</Text>
       <Text style={styles.indexTitle}>{date}</Text>
       {content}
