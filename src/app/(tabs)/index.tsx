@@ -82,12 +82,16 @@ export default function HomeScreen() {
       </>
     );
   } else if (readToday) {
-    content = <Text>You've read today's article. See you tomorrow!</Text>;
+    content = (
+      <GlassCard style={styles.pickReadButton}>
+        <Text style={styles.pickButtonText}>You've read today's article. See you tomorrow!</Text>
+      </GlassCard>
+    )
   } else if (!hasUnread) {
     if (articles.length === 0) {
-      content = <Text>Nothing saved yet</Text>;
+      content = <Text style={styles.pickButtonText}>Nothing saved yet</Text>;
     } else {
-      content = <Text>You've read everything</Text>;
+      content = <Text style={styles.pickButtonText}>You've read everything</Text>;
     }
   } else {
     content = (

@@ -4,5 +4,6 @@ export const Palette = {
     lightGreen: '#C7D3C0',
     white: '#F7F4ED',
     yellow: '#C8A96B',
-    black: '#2e2e2e'
+    black: '#2e2e2e',
+    accent: "#8FA28A",
 } as const;

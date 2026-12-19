@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { useArticleStore } from '@/store/useArticleStore';
-import { getCircleCount, getStreak } from '@/utils/streak';
+import { getCircleCount, getFreezesLeft, getStreak } from '@/utils/streak';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
@@ -29,6 +29,12 @@ export default function ProfileScreen() {
 
     if (!fontsLoaded) return null;
 
+    const latestNote = articles
+        .filter((a) => a.dateRead && a.note)
+        .sort((a, b) => b.dateRead!.localeCompare(a.dateRead!))[0];
+
+    const freezesLeft = getFreezesLeft(articles);
+
     return (
         <View style={styles.profileView}>
             <Background 
@@ -47,7 +53,7 @@ export default function ProfileScreen() {
                     <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
                 </View>
                 <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
-                <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 17, color: Palette.yellow, }}>{7 - streak} more days to fill the row</Text>
+                <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
             </GlassCard>
             <View style={styles.statsContainer}>
                 <GlassCard style={styles.statsColumn}>
@@ -60,10 +66,18 @@ export default function ProfileScreen() {
                 </GlassCard>
             </View>
             <GlassCard style={styles.latestNoteCont}>
-                <Text>Latest Note</Text>
-                <Pressable><Text>See all notes</Text></Pressable>
-                <Text>article Heading</Text>
-                <Text>Note</Text>
+                <Text style={styles.settingsHeading}>Latest Note</Text>
+                {latestNote ? (
+                    <>
+                        <Text style={styles.noteArticleTitle} numberOfLines={1}>{latestNote.title}</Text>
+                        <Text style={styles.noteText} numberOfLines={3}>{latestNote.note}</Text>
+                    </>
+                ): (
+                    <Text style={styles.noteEmpty}>
+                        No notes yet. Add one when you finish an article and it will show up here.
+                    </Text>
+                )}
+                
             </GlassCard>
             <GlassCard style={styles.settingsConst}>
                 <View style={styles.settingsColumn}>
@@ -72,6 +86,7 @@ export default function ProfileScreen() {
                         value={pickerValue}
                         mode='time'
                         display='compact'
+                        accentColor={Palette.accent}
                         onValueChange={(_event, date) => {
                             if (date) {
                                 setReminderTime(date.getHours(), date.getMinutes());
@@ -82,7 +97,7 @@ export default function ProfileScreen() {
                 <View style={styles.horizontal}></View>
                 <View style={styles.settingsColumn}>
                     <Text style={styles.settingsHeading}>Streak Freeze</Text>
-                    <Text style={styles.settingsContent}> left this week</Text>
+                    <Text style={styles.settingsContent}>{freezesLeft} left this week</Text>
                 </View>
             </GlassCard>
         </View>
@@ -170,5 +185,21 @@ const styles = StyleSheet.create({
         fontFamily: 'GrapeNuts_400Regular',
         fontSize: 17,
         color: Palette.darkerGreen,
+    },
+    noteArticleTitle: {
+        fontFamily: 'GiveYouGlory_400Regular',
+        fontSize: 18,
+        color: Palette.darkerGreen,
+    },
+    noteText: {
+        fontFamily: 'GiveYouGlory_400Regular',
+        fontSize: 19,
+        lineHeight: 28,
+        color: Palette.white,
+    },
+    noteEmpty: {
+        fontFamily: 'GiveYouGlory_400Regular',
+        fontSize: 17,
+        color: Palette.white,
     },
 });

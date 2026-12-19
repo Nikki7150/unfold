@@ -4,7 +4,7 @@ import { Article } from "@/types/article";
 const dayKey = (d: Date) => format(d, 'yyyy-MM-dd');
 const weekKey = (d: Date) => dayKey(startOfWeek(d, { weekStartsOn: 1 }));
 
-export function getStreak(articles: Article[], today: Date = new Date()): number {
+export function getStreakInfo(articles: Article[] = [], today: Date = new Date()) {
     const readDays = new Set(
         articles
             .filter((a): a is Article & { dateRead: string } => a.dateRead !== null)
@@ -29,7 +29,11 @@ export function getStreak(articles: Article[], today: Date = new Date()): number
         }
         day = subDays(day, 1);
     }
-    return streak;
+    return { streak, usedFreezeWeeks };
+}
+
+export function getStreak(articles: Article[], today: Date = new Date()): number {
+    return getStreakInfo(articles, today).streak;
 }
 
 export function getCircleCount(streak: number): number {
@@ -37,4 +41,9 @@ export function getCircleCount(streak: number): number {
         return 0;
     }
     return ((streak - 1) % 7) + 1;
+}
+
+export function getFreezesLeft(articles: Article[], today: Date = new Date()): number {
+    const { usedFreezeWeeks } = getStreakInfo(articles, today);
+    return usedFreezeWeeks.has(weekKey(today)) ? 0 : 1;
 }
