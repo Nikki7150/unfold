@@ -1,15 +1,26 @@
 import { useEffect, useState } from 'react';
-import { View, Text, ActivityIndicator, Pressable } from 'react-native';
+import { View, Text, ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useShareIntentContext } from 'expo-share-intent';
 import { getArticleDetails } from '@/utils/getArticleDetails';
 import { useArticleStore } from '@/store/useArticleStore';
+import { ArticleCard } from '@/components/article-card';
+import { Image } from 'expo-image';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Palette } from '@/constants/palette';
+
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+import { GlassCard } from '@/components/glass-card';
 
 export default function ShareIntentScreen() {
+    const insets = useSafeAreaInsets();
     const router = useRouter();
     const { shareIntent, resetShareIntent } = useShareIntentContext();
     const addArticle = useArticleStore((s) => s.addArticle);
     const hasUrl = useArticleStore((s) => s.hasUrl);
+    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
     const [loading, setLoading] = useState(true);
     const [title, setTitle] = useState<string | null>(null);
@@ -41,30 +52,82 @@ export default function ShareIntentScreen() {
         goHome();
     }
 
-    if (loading) {
-        return (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+    const cleanUrl = url?.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+
+    const body = loading ? (
+        <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
             <ActivityIndicator />
             <Text>Fetching article details...</Text>
         </View>
-        );
-    }
-
-    if (url && hasUrl(url)) {
-        return (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-                <Text>This article is already in your collection. </Text>
+    ) : url && hasUrl(url) ? (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
+            <Text>This article is already in your collection. </Text>
+            <GlassCard style={styles.addButton}>
                 <Pressable onPress={goHome}><Text>Go Home</Text></Pressable>
-            </View>
-        );
-    }
+            </GlassCard>
+        </View>
+    ) : (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, gap: 10, }}>
+            {imageUrl ? (
+                <Image
+                    source={imageUrl}
+                    contentFit="cover"
+                    style={styles.articleImage}
+                />
+            ) : (
+                <View style={[styles.articleImage, styles.imageFallback]} />
+            )}
+            <Text style={styles.articleTitle}>{title}</Text>
+            <Text style={styles.articleUrl}>{cleanUrl}</Text>
+            <GlassCard style={styles.addButton}>
+                <Pressable onPress={handleAdd}>
+                    <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.lightGreen, }}>Add to Collection</Text>
+                </Pressable>
+            </GlassCard>
+            <Pressable onPress={goHome} style={styles.cancelButton}>
+                <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.darkerGreen, }}>Cancel</Text>
+            </Pressable>
+        </View>
+    )
 
     return (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-            <Text>{title}</Text>
-            <Text>{url}</Text>
-            <Pressable onPress={handleAdd}><Text>Add to Collection</Text></Pressable>
-            <Pressable onPress={goHome}><Text>Cancel</Text></Pressable>
+            {body}
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    articleImage: {
+        width: '100%',
+        aspectRatio: 16 / 9,
+        borderRadius: 16,
+    },
+    imageFallback: {
+        backgroundColor: Palette.lightGreen,
+    },
+    sheet: { 
+        flex: 1, 
+        justifyContent: 'center', 
+        alignItems: 'center' 
+    },
+    articleTitle: {
+        fontFamily: 'BethEllen_400Regular',
+        fontSize: 20,
+    },
+    articleUrl: {
+        fontFamily: 'GiveYouGlory_400Regular',
+        fontSize: 15,
+    },
+    addButton: {
+        padding: 15, 
+        backgroundColor: Palette.darkerGreen,
+        borderRadius: 10,
+    },
+    cancelButton: {
+        padding: 15, 
+        borderColor: '#1d3325bf',
+        borderWidth: 2,
+        borderRadius: 10,
+    },
+})

@@ -31,7 +31,14 @@ export default function RootLayout() {
         <AnimatedSplashOverlay />
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="shareintent" options={{ presentation: 'modal' }} />
+          <Stack.Screen
+            name="shareintent"
+            options={{
+              presentation: 'formSheet',
+              sheetGrabberVisible: true,
+              sheetAllowedDetents: [0.62],
+            }}
+          />
         </Stack>
       </ThemeProvider>
     </ShareIntentProvider>
