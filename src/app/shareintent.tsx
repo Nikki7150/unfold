@@ -60,10 +60,12 @@ export default function ShareIntentScreen() {
             <Text>Fetching article details...</Text>
         </View>
     ) : url && hasUrl(url) ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 }}>
-            <Text>This article is already in your collection. </Text>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, gap: 10, }}>
+            <Text  style={{ fontFamily: 'BethEllen_400Regular', fontSize: 20, color: Palette.yellow, textAlign: 'center', }}>This article is already in your collection. </Text>
             <GlassCard style={styles.addButton}>
-                <Pressable onPress={goHome}><Text>Go Home</Text></Pressable>
+                <Pressable onPress={goHome}>
+                    <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.lightGreen, }}>Go Home</Text>
+                </Pressable>
             </GlassCard>
         </View>
     ) : (
