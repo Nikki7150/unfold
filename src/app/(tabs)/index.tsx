@@ -51,7 +51,6 @@ export default function HomeScreen() {
   useFocusEffect(
     useCallback(() => {
       if (!hydrated) return;
-      useSettingsStore.getState().setLastShownStreak(5);
       const prev = getCircleCount(useSettingsStore.getState().lastShownStreak);
       const next = getCircleCount(streak);
       setCircles((c) => ({ initial: c ? c.initial : prev, count: next }));

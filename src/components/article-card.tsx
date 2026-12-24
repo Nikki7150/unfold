@@ -63,8 +63,8 @@ export function ArticleCard({ article, index, onPress, onLongPress, style }: Art
                     </Text>
                     {expanded && !unread && (
                         <View>
-                            <Text style={{ color: 'white', }}>{article.note ?? 'No note yet.'}</Text>
-                            <Pressable onPress={editNote}><Text style={{ color: 'white', }}>Edit</Text></Pressable>
+                            <Text style={{ color: 'white', fontFamily: 'BethEllen_400Regular', }}>{article.note ?? 'No note yet.'}</Text>
+                            <Pressable onPress={editNote}><Text style={{ color: 'white', fontFamily: 'GiveYouGlory_400Regular', fontSize: 18, paddingTop: 10, }}>Edit</Text></Pressable>
                         </View>
                     )}
                 </View>

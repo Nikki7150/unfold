@@ -84,7 +84,7 @@ export default function LibraryScreen() {
     all: articles.length,
     unread: articles.filter((a) => !a.dateRead).length,
     read: articles.filter((a) => a.dateRead).length,
-    notes: articles.filter((a) => !a.note?.trim()).length,
+    notes: articles.filter((a) => a.note?.trim()).length,
   };
 
   return (
