@@ -12,15 +12,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 const STEPS = [
     { 
         title: 'Unfold', 
-        body: 'nvv' 
+        body: 'Save the Sibstack articles you want to read. Each day, Unfold picks one for you, so the pile finally gets smaller.',
+        image: '',
     },
     { 
         title: 'How to add articles', 
-        body: 'Share an article from the Substack app or website to Unfold' 
+        body: 'Open any article in the Substack app or Safari, tap Share, and choose Unfold. Not there? Scroll to the end of the row, tap More, and add.',
+        image: '',
     },
     { 
         title: 'The Daily Nudge', 
-        body: 'Set a daily reminder to read just one article every day and try to keep your streak alive.' 
+        body: 'Set a daily reminder to read just one article every day and try to keep your streak alive.',
+        image: '',
     },
 ];
 
@@ -60,7 +63,9 @@ export default function OnboardingScreen() {
             <View style={styles.content}>
                 <Text style={styles.heading}>{currentStep.title}</Text>
                 <Text style={styles.body}>{currentStep.body}</Text>
-                <View style={styles.image} />
+                {currentStep.image && (
+                    <View style={styles.image} />
+                )}
             </View>
             <View style={styles.dots}>
                 {STEPS.map((_, i) => (
