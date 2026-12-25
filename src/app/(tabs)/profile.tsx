@@ -11,8 +11,10 @@ import { GlassCard } from '@/components/glass-card';
 import { StreakCircles } from '@/components/streak-circles';
 import { useState } from 'react';
 import { Background } from '@/components/background';
+import { useRouter } from 'expo-router';
 
 export default function ProfileScreen() {
+    const router = useRouter();
     const articles = useArticleStore((s) => s.articles);
     const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
@@ -55,6 +57,7 @@ export default function ProfileScreen() {
                 <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
                 <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
             </GlassCard>
+            <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>
             <View style={styles.statsContainer}>
                 <GlassCard style={styles.statsColumn}>
                     <Text style={styles.statsHeading}>Articles read</Text>
