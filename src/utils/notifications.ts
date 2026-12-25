@@ -44,3 +44,8 @@ export async function scheduleDailyReminder(
         },
     });
 }
+
+export async function hasNotificationPermission(): Promise<boolean> {
+    const { status } = await Notifications.getPermissionsAsync();
+    return status === 'granted';
+}

@@ -7,7 +7,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
-  requestNotificationPermission,
+  hasNotificationPermission,
   scheduleDailyReminder,
 } from "@/utils/notifications";
 import { useEffect } from "react";
@@ -22,7 +22,7 @@ export default function RootLayout() {
   const reminderMinute = useSettingsStore((s) => s.reminderMinute);
   useEffect(() => {
     const setupNotifications = async () => {
-      if (await requestNotificationPermission()) {
+      if (await hasNotificationPermission()) {
         await scheduleDailyReminder(reminderHour, reminderMinute);
       }
     };
@@ -46,6 +46,7 @@ export default function RootLayout() {
                 sheetAllowedDetents: [0.62],
               }}
             />
+            <Stack.Screen name="onboarding" options={{ gestureEnabled: false, animation: 'fade' }} />
           </Stack>
         </ThemeProvider>
       </ShareIntentProvider>
