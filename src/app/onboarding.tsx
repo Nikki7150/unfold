@@ -58,8 +58,9 @@ export default function OnboardingScreen() {
     return (
         <View style={styles.onboardContainer}>
             <View style={styles.content}>
-                <Text>{currentStep.title}</Text>
-                <Text>{currentStep.body}</Text>
+                <Text style={styles.heading}>{currentStep.title}</Text>
+                <Text style={styles.body}>{currentStep.body}</Text>
+                <View style={styles.image} />
             </View>
             <View style={styles.dots}>
                 {STEPS.map((_, i) => (
@@ -69,16 +70,22 @@ export default function OnboardingScreen() {
                     />
                 ))}
             </View>
-            <View style={[styles.bottomBar, { paddingBottom: insets.bottom }]}>
+            <View style={[styles.bottomBar, { bottom: Math.max(insets.bottom, 12) }]}>
                 {!isFirst ? (
                     <Pressable onPress={handleBack} hitSlop={12}><ChevronLeft size={24} color={Palette.darkerGreen} strokeWidth={2} /></Pressable>
                 ) : (
                     <View style={styles.placeholder} />
                 )}
                 {!isLast && (
-                    <Pressable onPress={finish} hitSlop={12}><Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 20, }}>Skip</Text></Pressable>
+                    <Pressable onPress={finish} hitSlop={12}><Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Skip</Text></Pressable>
                 )}
-                <Pressable onPress={handleNext}><Text><ChevronRight size={24} color={Palette.darkerGreen} strokeWidth={2} /></Text></Pressable>
+                <Pressable onPress={handleNext}>
+                    {isLast ? (
+                        <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Get Started</Text>
+                    ) : (
+                        <ChevronRight size={24} color={Palette.darkerGreen} strokeWidth={2} />
+                    )}
+                    </Pressable>
             </View>
         </View>
     );
@@ -88,7 +95,7 @@ const styles = StyleSheet.create({
     onboardContainer: {
         padding: 20,
         flex: 1, 
-        paddingTop: 60,
+        paddingTop: 0,
         backgroundColor: Palette.lightGreen,
         gap: 20,
         alignItems: 'center',
@@ -112,18 +119,37 @@ const styles = StyleSheet.create({
         gap: 10,
     },
     bottomBar: {
-        width: '100%',
-        display: 'flex',
+        left: 20,
+        right: 20,
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
         position: 'absolute',
-        bottom: 0,
     },
     content: {
-
+        width: '100%',
+        height: '70%',
+        justifyContent: 'flex-start',
+        gap: 10,
     },
     placeholder: {
         width: 25,
+    },
+    heading: {
+        fontFamily: 'BethEllen_400Regular', 
+        fontSize: 40,
+        color: Palette.white,
+        textAlign: 'start',
+        lineHeight: 66,
+    },
+    body: {
+        fontFamily: 'GiveYouGlory_400Regular', 
+        fontSize: 23,
+        color: Palette.darkerGreen,
+        textAlign: 'start',
+    },
+    image: {
+        height: '50%',
+        backgroundColor: Palette.darkerGreen,
     },
 })
