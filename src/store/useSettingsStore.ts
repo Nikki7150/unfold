@@ -7,9 +7,11 @@ interface SettingsState {
     reminderMinute: number,
     lastShownStreak: number,
     longestStreak: number,
+    hasOnboarded: boolean,
     setLastShownStreak: (n: number) => void,
     updateLongestStreak: (streak: number) => void,
     setReminderTime: (hour: number, minute: number) => void,
+    completeOnboarding: () => void,
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -19,6 +21,7 @@ export const useSettingsStore = create<SettingsState>()(
             reminderMinute: 0,
             lastShownStreak: 0,
             longestStreak: 0,
+            hasOnboarded: false,
             setReminderTime: (hour, minute) => 
                 set({ reminderHour: hour, reminderMinute: minute }),
             setLastShownStreak: (n) => set ({ lastShownStreak: n }),
@@ -26,6 +29,8 @@ export const useSettingsStore = create<SettingsState>()(
                 set((state) => ({
                     longestStreak: Math.max(state.longestStreak, streak),
                 })),
+            completeOnboarding: () => 
+                set({ hasOnboarded: true }),
         }),
         {
             name: 'unfold-settings',
