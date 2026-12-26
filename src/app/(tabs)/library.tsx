@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     fontFamily: 'BethEllen_400Regular',
     lineHeight: 100,
     fontSize: 48,
-    color: Palette.darkerGreen,
+    color: Palette.lightGreen,
   },
   libraryList: {
     paddingTop: 50, 

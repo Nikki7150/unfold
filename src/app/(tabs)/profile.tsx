@@ -37,6 +37,8 @@ export default function ProfileScreen() {
 
     const freezesLeft = getFreezesLeft(articles);
 
+    const longestDays = Math.max(longestStreak, streak);
+
     return (
         <View style={styles.profileView}>
             <Background 
@@ -53,12 +55,12 @@ export default function ProfileScreen() {
                             <Text style={{ fontSize: 64, lineHeight: 60, fontFamily: 'GrapeNuts_400Regular', color: Palette.darkerGreen, }}>{streak}</Text>
                             <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.black, }}>day streak</Text>
                         </View>
-                        <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
+                        <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {longestDays} {`${longestDays === 1 ? 'day' : 'days'}`}</Text>
                     </View>
                     <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
                     <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
                 </GlassCard>
-                <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>
+                {__DEV__ && <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>}
                 <View style={styles.statsContainer}>
                     <GlassCard style={styles.statsColumn}>
                         <Text style={styles.statsHeading}>Articles read</Text>
@@ -124,7 +126,7 @@ const styles = StyleSheet.create({
         fontFamily: 'BethEllen_400Regular',
         lineHeight: 100,
         fontSize: 48,
-        color: Palette.darkGreen,
+        color: Palette.darkerGreen,
     },
     streakContainer: {
         padding: 20,
@@ -195,12 +197,13 @@ const styles = StyleSheet.create({
         color: Palette.darkerGreen,
     },
     noteArticleTitle: {
-        fontFamily: 'GiveYouGlory_400Regular',
+        fontFamily: 'BethEllen_400Regular',
         fontSize: 18,
+        lineHeight: 29,
         color: Palette.darkerGreen,
     },
     noteText: {
-        fontFamily: 'GiveYouGlory_400Regular',
+        fontFamily: 'GrapeNuts_400Regular',
         fontSize: 19,
         lineHeight: 28,
         color: Palette.white,
