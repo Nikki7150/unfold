@@ -1,13 +1,9 @@
 import { FlatList, Text, View, StyleSheet, Alert, Pressable, ScrollView, LayoutAnimation } from 'react-native';
 import { useArticleStore } from '@/store/useArticleStore';
-import { formatDistanceToNow} from 'date-fns';
-import * as WebBrowser from 'expo-web-browser';
 import { Article } from '@/types/article';
 
-import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useOpenArticle } from '@/hooks/useOpenArticle';
 import { ArticleCard } from '@/components/article-card';
-import { ThemedText } from '@/components/themed-text';
 
 import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
@@ -18,6 +14,22 @@ import { useState } from 'react';
 import { CircleQuestionMark } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 
+type Filter = 'all' | 'unread' | 'read' | 'notes';
+
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'unread', label: 'Unread' },
+  { key: 'read', label: 'Read' },
+  { key: 'notes', label: 'Notes' },
+];
+
+const EMPTY_MESSAGES: Record<Filter, string> = {
+  all: 'Nothing saved yet. Share some Substack articles!',
+  unread: "You're all caught up. Nothing unread.",
+  read: 'Nothing read yet. Pick something from Home.',
+  notes: 'No notes yet. Add one when you finish an article.',
+};
+
 export default function LibraryScreen() {
   const router = useRouter();
   const articles = useArticleStore((s) => s.articles);
@@ -25,7 +37,6 @@ export default function LibraryScreen() {
   const deleteArticle = useArticleStore((s) => s.deleteArticle);
   const openArticle = useOpenArticle();
   const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
-  type Filter = 'all' | 'unread' | 'read' | 'notes';
   const [filter, setFilter] = useState<Filter>('all');
 
   const sortedArticles = [...articles].sort((a, b) => 
@@ -54,20 +65,6 @@ export default function LibraryScreen() {
   }
 
   if (!fontsLoaded) return null;
-
-  const FILTERS: { key: Filter; label: string }[] = [
-    { key: 'all', label: 'All' },
-    { key: 'unread', label: 'Unread' },
-    { key: 'read', label: 'Read' },
-    { key: 'notes', label: 'Notes' },
-  ];
-
-  const EMPTY_MESSAGES: Record<Filter, string> = {
-    all: 'Nothing saved yet. Share some Substack articles!',
-    unread: "You're all caught up. Nothing unread.",
-    read: 'Nothing read yet. Pick something from Home.',
-    notes: 'No notes yet. Add one when you finish an article.',
-  };
 
   const visible = sortedArticles.filter((a) => {
     switch (filter) {
@@ -166,7 +163,8 @@ const styles = StyleSheet.create({
   libraryEmptyText: {
     fontFamily: 'GrapeNuts_400Regular',
     fontSize: 25,
-    textAlign: 'center'
+    textAlign: 'center',
+    color: Palette.black,
   },
   chipsRow: {
     gap: 10,

@@ -18,6 +18,7 @@ import { format } from "date-fns";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ArticleCard } from "@/components/article-card";
+import { useSettingsHydrated } from "@/hooks/useSettingsHydrated";
 
 export default function HomeScreen() {
   const setPicked = useArticleStore((s) => s.setPicked);
@@ -26,7 +27,6 @@ export default function HomeScreen() {
   const todaysPick = getTodaysPick(articles);
   const hasUnread = articles.some((a) => !a.dateRead);
   const streak = getStreak(articles);
-  const lastShownStreak = useSettingsStore((s) => s.lastShownStreak);
   const setLastShownStreak = useSettingsStore((s) => s.setLastShownStreak);
   const updateLongestStreak = useSettingsStore((s) => s.updateLongestStreak);
   const readToday = articles.some(
@@ -37,16 +37,8 @@ export default function HomeScreen() {
     GiveYouGlory_400Regular,
     GrapeNuts_400Regular,
   });
-  const [fromStreak, setFromStreak] = useState(lastShownStreak);
-  const [hydrated, setHydrated] = useState(
-    useSettingsStore.persist.hasHydrated(),
-  );
   const [circles, setCircles] = useState<{ initial: number; count: number } | null>(null);
-
-  useEffect(
-    () => useSettingsStore.persist.onFinishHydration(() => setHydrated(true)),
-    [],
-  );
+  const hydrated = useSettingsHydrated();
 
   useFocusEffect(
     useCallback(() => {
@@ -55,9 +47,8 @@ export default function HomeScreen() {
       const next = getCircleCount(streak);
       setCircles((c) => ({ initial: c ? c.initial : prev, count: next }));
       updateLongestStreak(streak);
-      
       setLastShownStreak(streak);
-    }, [hydrated, streak, updateLongestStreak]),
+    }, [hydrated, streak, updateLongestStreak, setLastShownStreak]),
   );
 
   function handlePick() {
@@ -158,11 +149,6 @@ const styles = StyleSheet.create({
     fontFamily: "GiveYouGlory_400Regular",
     fontSize: 30,
     color: Palette.white,
-  },
-  pickTitle: { 
-    fontSize: 20, 
-    fontWeight: "600",
-    fontFamily: "BethEllen_400Regular",
   },
   streakText: {
     textAlign: "center",

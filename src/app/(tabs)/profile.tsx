@@ -9,7 +9,6 @@ import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
 import { GlassCard } from '@/components/glass-card';
 import { StreakCircles } from '@/components/streak-circles';
-import { useState } from 'react';
 import { Background } from '@/components/background';
 import { useRouter } from 'expo-router';
 
@@ -39,6 +38,8 @@ export default function ProfileScreen() {
 
     const longestDays = Math.max(longestStreak, streak);
 
+    const remaining = 7 - getCircleCount(streak);
+
     return (
         <View style={styles.profileView}>
             <Background 
@@ -58,7 +59,7 @@ export default function ProfileScreen() {
                         <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {longestDays} {`${longestDays === 1 ? 'day' : 'days'}`}</Text>
                     </View>
                     <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
-                    <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
+                    <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{remaining === 0 ? 'Row full!' : `${remaining} more ${remaining === 1 ? 'day': 'days'} to fill the row`}</Text>
                 </GlassCard>
                 {__DEV__ && <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>}
                 <View style={styles.statsContainer}>

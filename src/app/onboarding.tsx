@@ -14,7 +14,7 @@ import { requestNotificationPermission, scheduleDailyReminder } from '@/utils/no
 const STEPS = [
     { 
         title: 'Unfold', 
-        body: 'Save the Sibstack articles you want to read. Each day, Unfold picks one for you, so the pile finally gets smaller.',
+        body: 'Save the Substack articles you want to read. Each day, Unfold picks one for you, so the pile finally gets smaller.',
         image: '',
     },
     { 
@@ -98,7 +98,7 @@ export default function OnboardingScreen() {
                         </Pressable>
                     </View>
                 )}
-                {currentStep.image && (
+                {!!currentStep.image && (
                     <View style={styles.image} />
                 )}
             </View>
@@ -119,7 +119,7 @@ export default function OnboardingScreen() {
                 {!isLast && (
                     <Pressable onPress={finish} hitSlop={12}><Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Skip</Text></Pressable>
                 )}
-                <Pressable onPress={handleNext}>
+                <Pressable onPress={handleNext} hitSlop={12}>
                     {isLast ? (
                         <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Get Started</Text>
                     ) : (
@@ -179,14 +179,14 @@ const styles = StyleSheet.create({
         fontFamily: 'BethEllen_400Regular', 
         fontSize: 40,
         color: Palette.white,
-        textAlign: 'start',
+        textAlign: 'left',
         lineHeight: 66,
     },
     body: {
         fontFamily: 'GiveYouGlory_400Regular', 
         fontSize: 23,
         color: Palette.darkerGreen,
-        textAlign: 'start',
+        textAlign: 'left',
     },
     image: {
         height: '50%',
