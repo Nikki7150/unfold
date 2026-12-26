@@ -15,8 +15,11 @@ import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
 import { Background } from '@/components/background';
 import { useState } from 'react';
+import { CircleQuestionMark } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 
 export default function LibraryScreen() {
+  const router = useRouter();
   const articles = useArticleStore((s) => s.articles);
   const markAsRead = useArticleStore((s) => s.markAsRead);
   const deleteArticle = useArticleStore((s) => s.deleteArticle);
@@ -95,7 +98,12 @@ export default function LibraryScreen() {
         lightSoft={Palette.darkGreen}
         shadow={Palette.lightGreen}
       />
-      <Text style={styles.libraryHeading}>Library</Text>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={styles.libraryHeading}>Library</Text>
+        <Pressable hitSlop={12} onPress={() => { router.push('/onboarding'); }} accessibilityLabel='How Unfold Works'>
+          <CircleQuestionMark size={28} color={Palette.darkerGreen} strokeWidth={2} />
+        </Pressable>
+      </View>
       <ScrollView 
         horizontal 
         showsHorizontalScrollIndicator={false} 

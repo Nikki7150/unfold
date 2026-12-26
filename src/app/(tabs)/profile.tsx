@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { useArticleStore } from '@/store/useArticleStore';
 import { getCircleCount, getFreezesLeft, getStreak } from '@/utils/streak';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -45,75 +45,80 @@ export default function ProfileScreen() {
                 lightSoft={Palette.darkGreen}
                 shadow={Palette.lightGreen}
             />
-            <Text style={styles.profileHeading}>Profile</Text>
-            <GlassCard style={styles.streakContainer}>
-                <View style={styles.streakTopRow}>
-                    <View>
-                        <Text style={{ fontSize: 64, lineHeight: 60, fontFamily: 'GrapeNuts_400Regular', color: Palette.darkerGreen, }}>{streak}</Text>
-                        <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.black, }}>day streak</Text>
+            <ScrollView contentContainerStyle={styles.profileContent} showsVerticalScrollIndicator={false}>
+                <Text style={styles.profileHeading}>Profile</Text>
+                <GlassCard style={styles.streakContainer}>
+                    <View style={styles.streakTopRow}>
+                        <View>
+                            <Text style={{ fontSize: 64, lineHeight: 60, fontFamily: 'GrapeNuts_400Regular', color: Palette.darkerGreen, }}>{streak}</Text>
+                            <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.black, }}>day streak</Text>
+                        </View>
+                        <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
                     </View>
-                    <Text style={{ borderRadius: 20, padding: 5, paddingHorizontal: 10, backgroundColor: Palette.white, fontFamily: 'GiveYouGlory_400Regular', fontSize: 16, color: Palette.yellow, }}>Longest: {Math.max(longestStreak, streak)} days</Text>
-                </View>
-                <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
-                <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
-            </GlassCard>
-            <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>
-            <View style={styles.statsContainer}>
-                <GlassCard style={styles.statsColumn}>
-                    <Text style={styles.statsHeading}>Articles read</Text>
-                    <Text style={styles.statsContent}>{totalRead}</Text>
+                    <StreakCircles initialCount={getCircleCount(streak)} count={getCircleCount(streak)} />
+                    <Text style={{ fontFamily: 'GiveYouGlory_400Regular', fontSize: 19, color: Palette.white, }}>{7 - streak} more days to fill the row</Text>
                 </GlassCard>
-                <GlassCard style={styles.statsColumn}>
-                    <Text style={styles.statsHeading}>Saved, unread</Text>
-                    <Text style={styles.statsContent}>{savedUnread}</Text>
+                <Pressable onPress={() => router.push('/onboarding')}><Text>onboard</Text></Pressable>
+                <View style={styles.statsContainer}>
+                    <GlassCard style={styles.statsColumn}>
+                        <Text style={styles.statsHeading}>Articles read</Text>
+                        <Text style={styles.statsContent}>{totalRead}</Text>
+                    </GlassCard>
+                    <GlassCard style={styles.statsColumn}>
+                        <Text style={styles.statsHeading}>Saved, unread</Text>
+                        <Text style={styles.statsContent}>{savedUnread}</Text>
+                    </GlassCard>
+                </View>
+                <GlassCard style={styles.latestNoteCont}>
+                    <Text style={styles.settingsHeading}>Latest Note</Text>
+                    {latestNote ? (
+                        <>
+                            <Text style={styles.noteArticleTitle} numberOfLines={1}>{latestNote.title}</Text>
+                            <Text style={styles.noteText} numberOfLines={3}>{latestNote.note}</Text>
+                        </>
+                    ): (
+                        <Text style={styles.noteEmpty}>
+                            No notes yet. Add one when you finish an article and it will show up here.
+                        </Text>
+                    )}
+                    
                 </GlassCard>
-            </View>
-            <GlassCard style={styles.latestNoteCont}>
-                <Text style={styles.settingsHeading}>Latest Note</Text>
-                {latestNote ? (
-                    <>
-                        <Text style={styles.noteArticleTitle} numberOfLines={1}>{latestNote.title}</Text>
-                        <Text style={styles.noteText} numberOfLines={3}>{latestNote.note}</Text>
-                    </>
-                ): (
-                    <Text style={styles.noteEmpty}>
-                        No notes yet. Add one when you finish an article and it will show up here.
-                    </Text>
-                )}
-                
-            </GlassCard>
-            <GlassCard style={styles.settingsConst}>
-                <View style={styles.settingsColumn}>
-                    <Text style={styles.settingsHeading}>Daily Reminder</Text>
-                    <DateTimePicker
-                        value={pickerValue}
-                        mode='time'
-                        display='compact'
-                        accentColor={Palette.accent}
-                        onValueChange={(_event, date) => {
-                            if (date) {
-                                setReminderTime(date.getHours(), date.getMinutes());
-                            }
-                        }}
-                    />
-                </View>
-                <View style={styles.horizontal}></View>
-                <View style={styles.settingsColumn}>
-                    <Text style={styles.settingsHeading}>Streak Freeze</Text>
-                    <Text style={styles.settingsContent}>{freezesLeft} left this week</Text>
-                </View>
-            </GlassCard>
+                <GlassCard style={styles.settingsConst}>
+                    <View style={styles.settingsColumn}>
+                        <Text style={styles.settingsHeading}>Daily Reminder</Text>
+                        <DateTimePicker
+                            value={pickerValue}
+                            mode='time'
+                            display='compact'
+                            accentColor={Palette.accent}
+                            onValueChange={(_event, date) => {
+                                if (date) {
+                                    setReminderTime(date.getHours(), date.getMinutes());
+                                }
+                            }}
+                        />
+                    </View>
+                    <View style={styles.horizontal}></View>
+                    <View style={styles.settingsColumn}>
+                        <Text style={styles.settingsHeading}>Streak Freeze</Text>
+                        <Text style={styles.settingsContent}>{freezesLeft} left this week</Text>
+                    </View>
+                </GlassCard>
+            </ScrollView>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
     profileView: {
-        padding: 20,
         flex: 1, 
-        paddingTop: 60,
         backgroundColor: Palette.lightGreen,
+    },
+    profileContent: {
+        padding: 20,
+        paddingTop: 60,
         gap: 20,
+        paddingBottom: 140,
     },
     profileHeading: {
         fontFamily: 'BethEllen_400Regular',

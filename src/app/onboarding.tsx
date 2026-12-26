@@ -8,6 +8,8 @@ import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
 import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
 import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { requestNotificationPermission, scheduleDailyReminder } from '@/utils/notifications';
 
 const STEPS = [
     { 
@@ -39,6 +41,12 @@ export default function OnboardingScreen() {
     const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
     const insets = useSafeAreaInsets();
 
+    const reminderHour = useSettingsStore((s) => s.reminderHour);
+    const reminderMinute = useSettingsStore((s) => s.reminderMinute);
+    const setReminderTime = useSettingsStore((s) => s.setReminderTime);
+    const pickerValue = new Date();
+    pickerValue.setHours(reminderHour, reminderMinute, 0, 0);
+
     const finish = () => {
         completeOnboarding();
         router.replace('/');
@@ -58,11 +66,38 @@ export default function OnboardingScreen() {
         }
     };
 
+    const enableReminders = async () => {
+        const granted = await requestNotificationPermission();
+        if (granted) {
+            await scheduleDailyReminder(reminderHour, reminderMinute);
+        }
+        finish();
+    };
+
     return (
         <View style={styles.onboardContainer}>
             <View style={styles.content}>
                 <Text style={styles.heading}>{currentStep.title}</Text>
                 <Text style={styles.body}>{currentStep.body}</Text>
+                {isLast && (
+                    <View style={styles.reminderBlock}>
+                        <DateTimePicker
+                            value={pickerValue}
+                            mode="time"
+                            display='compact'
+                            accentColor={Palette.accent}
+                            onValueChange={(_event, date) => {
+                                if (date) setReminderTime(date.getHours(), date.getMinutes());
+                            }}
+                        />
+                        <Pressable onPress={enableReminders} style={styles.turnOnButton}>
+                            <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Turn on Reminders</Text>
+                        </Pressable>
+                        <Pressable onPress={finish} style={styles.notNowButton}>
+                            <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, }}>Not now</Text>
+                        </Pressable>
+                    </View>
+                )}
                 {currentStep.image && (
                     <View style={styles.image} />
                 )}
@@ -156,5 +191,21 @@ const styles = StyleSheet.create({
     image: {
         height: '50%',
         backgroundColor: Palette.darkerGreen,
+    },
+    reminderBlock: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    turnOnButton: {
+        padding: 10,
+        backgroundColor: Palette.darkGreen,
+        borderRadius: 10,
+    },
+    notNowButton: {
+        padding: 10,
+        borderWidth: 2,
+        borderColor: Palette.darkGreen,
+        borderRadius: 10,
     },
 })
