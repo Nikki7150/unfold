@@ -11,11 +11,15 @@ import { GlassCard } from '@/components/glass-card';
 import { StreakCircles } from '@/components/streak-circles';
 import { Background } from '@/components/background';
 import { useRouter } from 'expo-router';
+import { useNotificationPermission } from '@/hooks/useNotificationPermission';
+import { useEffect } from 'react';
+import { scheduleDailyReminder } from '@/utils/notifications';
 
 export default function ProfileScreen() {
     const router = useRouter();
     const articles = useArticleStore((s) => s.articles);
     const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
+    const { status, loading, isGranted, requestNotificationsPermission, openNotificationsSettings } = useNotificationPermission();
 
     const streak = getStreak(articles);
     const totalRead = articles.filter((article) => article.dateRead).length;
@@ -39,6 +43,10 @@ export default function ProfileScreen() {
     const longestDays = Math.max(longestStreak, streak);
 
     const remaining = 7 - getCircleCount(streak);
+
+    useEffect(() => {
+        if (isGranted) scheduleDailyReminder(reminderHour, reminderMinute);
+    }, [isGranted, reminderHour, reminderMinute]);
 
     return (
         <View style={styles.profileView}>
