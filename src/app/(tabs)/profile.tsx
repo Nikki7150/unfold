@@ -115,7 +115,7 @@ export default function ProfileScreen() {
                         <View style={styles.permissionBlock}>
                             <Text style={styles.permissionText}>
                                 {status === 'denied'
-                                    ? 'Notifications are blocked for Unfold. Turn them on it Settings.'
+                                    ? 'Notifications are blocked for Unfold. Turn them on in Settings.'
                                     : 'Reminders are off.'
                                 }
                             </Text>

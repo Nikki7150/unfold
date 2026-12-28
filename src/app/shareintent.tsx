@@ -4,7 +4,6 @@ import { useRouter } from 'expo-router';
 import { useShareIntentContext } from 'expo-share-intent';
 import { getArticleDetails } from '@/utils/getArticleDetails';
 import { useArticleStore } from '@/store/useArticleStore';
-import { ArticleCard } from '@/components/article-card';
 import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Palette } from '@/constants/palette';
@@ -47,7 +46,6 @@ export default function ShareIntentScreen() {
 
     function handleAdd() {
         if (!title || !url) return;
-        console.log("IMAGE:", imageUrl);
         addArticle({ title, url, imageUrl });
         goHome();
     }
@@ -62,11 +60,11 @@ export default function ShareIntentScreen() {
     ) : url && hasUrl(url) ? (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, gap: 10, }}>
             <Text  style={{ fontFamily: 'BethEllen_400Regular', fontSize: 20, color: Palette.yellow, textAlign: 'center', }}>This article is already in your collection. </Text>
-            <GlassCard style={styles.addButton}>
-                <Pressable onPress={goHome}>
+            <Pressable onPress={goHome}>
+                <GlassCard style={styles.addButton}>
                     <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.lightGreen, }}>Go Home</Text>
-                </Pressable>
-            </GlassCard>
+                </GlassCard>
+            </Pressable>
         </View>
     ) : (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20, gap: 10, }}>
@@ -81,11 +79,11 @@ export default function ShareIntentScreen() {
             )}
             <Text style={styles.articleTitle}>{title}</Text>
             <Text style={styles.articleUrl}>{cleanUrl}</Text>
-            <GlassCard style={styles.addButton}>
-                <Pressable onPress={handleAdd}>
+            <Pressable onPress={handleAdd}>
+                <GlassCard style={styles.addButton}>
                     <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.lightGreen, }}>Add to Collection</Text>
-                </Pressable>
-            </GlassCard>
+                </GlassCard>
+            </Pressable>
             <Pressable onPress={goHome} style={styles.cancelButton}>
                 <Text style={{ fontFamily: 'GrapeNuts_400Regular', fontSize: 20, color: Palette.darkerGreen, }}>Cancel</Text>
             </Pressable>
