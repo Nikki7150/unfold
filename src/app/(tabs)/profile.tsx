@@ -29,10 +29,13 @@ export default function ProfileScreen() {
     const reminderMinute = useSettingsStore((s) => s.reminderMinute);
     const longestStreak = useSettingsStore((s) => s.longestStreak);
     const setReminderTime = useSettingsStore((s) => s.setReminderTime);
+
+    useEffect(() => {
+        if (isGranted) scheduleDailyReminder(reminderHour, reminderMinute);
+    }, [isGranted, reminderHour, reminderMinute]);
+
     const pickerValue = new Date();
     pickerValue.setHours(reminderHour, reminderMinute, 0, 0);
-
-    if (!fontsLoaded) return null;
 
     const latestNote = articles
         .filter((a) => a.dateRead && a.note)
@@ -44,9 +47,7 @@ export default function ProfileScreen() {
 
     const remaining = 7 - getCircleCount(streak);
 
-    useEffect(() => {
-        if (isGranted) scheduleDailyReminder(reminderHour, reminderMinute);
-    }, [isGranted, reminderHour, reminderMinute]);
+    if (!fontsLoaded) return null;
 
     return (
         <View style={styles.profileView}>
@@ -110,6 +111,29 @@ export default function ProfileScreen() {
                         />
                     </View>
                     <View style={styles.horizontal}></View>
+                    {!loading && !isGranted && (
+                        <View style={styles.permissionBlock}>
+                            <Text style={styles.permissionText}>
+                                {status === 'denied'
+                                    ? 'Notifications are blocked for Unfold. Turn them on it Settings.'
+                                    : 'Reminders are off.'
+                                }
+                            </Text>
+                            <Pressable
+                                accessibilityRole='button'
+                                onPress={() => 
+                                    status === 'denied' ? openNotificationsSettings() : requestNotificationsPermission()
+                                }
+                                style={styles.permissionButton}
+                            >
+                                <Text style={styles.permissionButtonText}>
+                                    {status === 'denied' ? 'Open Settings' : 'Turn on reminders'}
+                                </Text>
+                            </Pressable>
+                            <View style={styles.horizontal}></View>
+                        </View>
+                        
+                    )}
                     <View style={styles.settingsColumn}>
                         <Text style={styles.settingsHeading}>Streak Freeze</Text>
                         <Text style={styles.settingsContent}>{freezesLeft} left this week</Text>
@@ -221,5 +245,25 @@ const styles = StyleSheet.create({
         fontFamily: 'GiveYouGlory_400Regular',
         fontSize: 17,
         color: Palette.white,
+    },
+    permissionBlock: {
+        gap: 10,
+    },
+    permissionText: {
+        fontFamily: 'GiveYouGlory_400Regular',
+        fontSize: 17,
+        color: Palette.white,
+    },
+    permissionButton: {
+        alignSelf: 'flex-start',
+        paddingVertical: 10,
+        paddingHorizontal: 16,
+        borderRadius: 999,
+        backgroundColor: Palette.white,
+    },
+    permissionButtonText: {
+        fontFamily: 'GrapeNuts_400Regular',
+        fontSize: 18,
+        color: Palette.darkerGreen,
     },
 });
