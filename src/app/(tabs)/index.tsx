@@ -11,9 +11,6 @@ import { GlassCard } from "@/components/glass-card";
 import { StreakCircles } from "@/components/streak-circles";
 import { Palette } from "@/constants/palette";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { BethEllen_400Regular, useFonts } from "@expo-google-fonts/beth-ellen";
-import { GiveYouGlory_400Regular } from "@expo-google-fonts/give-you-glory";
-import { GrapeNuts_400Regular } from "@expo-google-fonts/grape-nuts";
 import { format } from "date-fns";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
@@ -32,11 +29,6 @@ export default function HomeScreen() {
   const readToday = articles.some(
     (a) => a.dateRead && isSameDay(new Date(a.dateRead), new Date()),
   );
-  const [fontsLoaded] = useFonts({
-    BethEllen_400Regular,
-    GiveYouGlory_400Regular,
-    GrapeNuts_400Regular,
-  });
   const [circles, setCircles] = useState<{ initial: number; count: number } | null>(null);
   const hydrated = useSettingsHydrated();
 
@@ -92,8 +84,6 @@ export default function HomeScreen() {
       </Pressable>
     );
   }
-
-  if (!fontsLoaded) return null;
 
   const today = new Date();
   const day = format(today, "EEEE");

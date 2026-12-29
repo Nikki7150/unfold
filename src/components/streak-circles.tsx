@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import Animated, { useSharedValue, useAnimatedProps, withTiming, withDelay, Easing, useAnimatedStyle, withSpring, withRepeat, withSequence, cancelAnimation } from "react-native-reanimated";
+import Animated, { useSharedValue, useAnimatedProps, withTiming, withDelay, Easing, useAnimatedStyle, withSpring, withRepeat, withSequence, cancelAnimation, useReducedMotion } from "react-native-reanimated";
 import Svg, { Circle, ClipPath, Defs, Rect, Path } from "react-native-svg";
 import { useEffect, useState } from "react";
 import { Palette } from "@/constants/palette";
@@ -20,6 +20,7 @@ function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: 
     const progress = useSharedValue(startFilled? 1 : 0);
     const pop = useSharedValue(startFilled ? 1 : 0);
     const flicker = useSharedValue(1);
+    const reducedMotion = useReducedMotion();
     useEffect(() => {
         const target = filled ? 1 : 0;
         progress.value = withDelay(
@@ -30,18 +31,20 @@ function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: 
         flicker.value = 1;
         if (filled) {
             pop.value = withDelay(delay + duration * 0.6, withSpring(1, { damping: 7, stiffness: 160 }));
-            const sway = 600 + index * 70;
-            flicker.value = withDelay(
-                delay + duration * 0.6,
-                withRepeat(
-                    withSequence(
-                        withTiming(1.06, { duration: sway, easing: Easing.inOut(Easing.sin) }),
-                        withTiming(0.94, { duration: sway, easing: Easing.inOut(Easing.sin) }),
+            if (!reducedMotion) {
+                const sway = 600 + index * 70;
+                flicker.value = withDelay(
+                    delay + duration * 0.6,
+                    withRepeat(
+                        withSequence(
+                            withTiming(1.06, { duration: sway, easing: Easing.inOut(Easing.sin) }),
+                            withTiming(0.94, { duration: sway, easing: Easing.inOut(Easing.sin) }),
+                        ),
+                        -1,
+                        true,
                     ),
-                    -1,
-                    true,
-                ),
-            );
+                );
+            }
         } else {
             pop.value = withDelay(delay, withTiming(0, { duration: 150 }));
         }
@@ -49,7 +52,7 @@ function FlameCircle({ id, index, filled, startFilled, delay, duration }: { id: 
             cancelAnimation(flicker);
             cancelAnimation(pop);
         };
-    }, [filled, delay, duration, index, progress, pop, flicker]);
+    }, [filled, delay, duration, index, progress, pop, flicker, reducedMotion]);
     const glyphStyle = useAnimatedStyle(() => ({
         opacity: pop.value,
         transform: [

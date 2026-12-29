@@ -3,9 +3,6 @@ import { useArticleStore } from '@/store/useArticleStore';
 import { getCircleCount, getFreezesLeft, getStreak } from '@/utils/streak';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useSettingsStore } from '@/store/useSettingsStore';
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
 import { GlassCard } from '@/components/glass-card';
 import { StreakCircles } from '@/components/streak-circles';
@@ -18,7 +15,6 @@ import { scheduleDailyReminder } from '@/utils/notifications';
 export default function ProfileScreen() {
     const router = useRouter();
     const articles = useArticleStore((s) => s.articles);
-    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
     const { status, loading, isGranted, requestNotificationsPermission, openNotificationsSettings } = useNotificationPermission();
 
     const streak = getStreak(articles);
@@ -46,8 +42,6 @@ export default function ProfileScreen() {
     const longestDays = Math.max(longestStreak, streak);
 
     const remaining = 7 - getCircleCount(streak);
-
-    if (!fontsLoaded) return null;
 
     return (
         <View style={styles.profileView}>

@@ -12,6 +12,10 @@ import {
 } from "@/utils/notifications";
 import { useEffect } from "react";
 
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+
 SplashScreen.preventAutoHideAsync();
 
 export const unstable_settings = { anchor: "(tabs)" };
@@ -20,6 +24,8 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const reminderHour = useSettingsStore((s) => s.reminderHour);
   const reminderMinute = useSettingsStore((s) => s.reminderMinute);
+  const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
+
   useEffect(() => {
     const setupNotifications = async () => {
       if (await hasNotificationPermission()) {
@@ -28,6 +34,8 @@ export default function RootLayout() {
     };
     void setupNotifications();
   }, [reminderHour, reminderMinute]);
+
+  if (!fontsLoaded) return null;
 
   return (
     <SafeAreaProvider>

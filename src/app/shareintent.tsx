@@ -8,9 +8,6 @@ import { Image } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Palette } from '@/constants/palette';
 
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { GlassCard } from '@/components/glass-card';
 
 export default function ShareIntentScreen() {
@@ -19,7 +16,6 @@ export default function ShareIntentScreen() {
     const { shareIntent, resetShareIntent } = useShareIntentContext();
     const addArticle = useArticleStore((s) => s.addArticle);
     const hasUrl = useArticleStore((s) => s.hasUrl);
-    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
 
     const [loading, setLoading] = useState(true);
     const [title, setTitle] = useState<string | null>(null);

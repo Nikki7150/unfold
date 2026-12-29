@@ -4,9 +4,6 @@ import { useRouter } from 'expo-router';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { Palette } from '@/constants/palette';
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { requestNotificationPermission, scheduleDailyReminder } from '@/utils/notifications';
@@ -38,7 +35,6 @@ export default function OnboardingScreen() {
     const isFirst = step === 0;
     const isLast = step === TOTAL_STEPS - 1;
     const currentStep = STEPS[step];
-    const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
     const insets = useSafeAreaInsets();
 
     const reminderHour = useSettingsStore((s) => s.reminderHour);

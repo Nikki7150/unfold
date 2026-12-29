@@ -4,10 +4,6 @@ import { Article } from '@/types/article';
 
 import { useOpenArticle } from '@/hooks/useOpenArticle';
 import { ArticleCard } from '@/components/article-card';
-
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
 import { Palette } from '@/constants/palette';
 import { Background } from '@/components/background';
 import { useState } from 'react';
@@ -36,7 +32,6 @@ export default function LibraryScreen() {
   const markAsRead = useArticleStore((s) => s.markAsRead);
   const deleteArticle = useArticleStore((s) => s.deleteArticle);
   const openArticle = useOpenArticle();
-  const [fontsLoaded] = useFonts({ BethEllen_400Regular, GiveYouGlory_400Regular, GrapeNuts_400Regular });
   const [filter, setFilter] = useState<Filter>('all');
 
   const sortedArticles = [...articles].sort((a, b) => 
@@ -63,8 +58,6 @@ export default function LibraryScreen() {
       },
     ]);
   }
-
-  if (!fontsLoaded) return null;
 
   const visible = sortedArticles.filter((a) => {
     switch (filter) {
