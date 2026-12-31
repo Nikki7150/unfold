@@ -17,7 +17,15 @@ Options 2 and 3 share the same setup. Jump to [How to set up locally](#how-to-se
 
 
 ## Features
-- 
+- Save from Share sheet - share the article from Safari or Substack app and Unfold adds it to your collections. 
+- One pick a day - Unfold chooses an unread article at random and it stays on your pick all day, and articles you skipped sit out for a few days before coming back to be picked.
+- Read in app - using in-app browser. When you close it, you can mark the article as read and leave a short note. If you haven't finished reading, you can click Not yet and read later.
+- Streak with a weekly freeze - One missed day per week is forgiven, and your longest streak is tracked.
+- Daily reminder - a local notification at the time you choose, with no server involved. you can change the time or turn reminders on from the Profile tab.
+- Library of folders - Every article is a folder card with its cover image, and a paper sticking out of the tab marks the unread ones. Filter by All, Unread, Read, and Notes, tap a tab to read or edit your note, and long press to remove an unread article.
+- Profile - Your current and longest streak, how many articles you've read and have waiting, your latest note, your reminder time, and how many freezes you have left.
+- First-run intro - A three-step walkthrough on how to add articles and set up reminders, which you can replay from the Library by clicking the question mark.
+- Private by design - No account and no backend. Everything is stored on your device.
 
 ## Technologies used
 - React Native
@@ -27,17 +35,24 @@ Options 2 and 3 share the same setup. Jump to [How to set up locally](#how-to-se
 - React Native Reanimated
 - Xcode - side-loading app to phone
 - Google Fonts - expo-font
+- Zustand
+- expo-share-intent
+- expo-notifications
+- react-native-svg
+- expo-glass-effect
+- AsyncStorage
+- date-fns
 
 ## Limitations
-- iOS only - no Android build has been tested, and some UI (SF Symbols in tab. bar) is iOS-specific, though Material symbol fallbacks are in place.
+- iOS only - no Android build has been tested, and some UI (SF Symbols in tab. bar) is iOS-specific.
 - Building the app requires a Mac with Xcode
-- Pull to refresh doesn't work due to known bug in Expo's `Nativetabs` plus `FlatList` combination; replace dwith manual refresh buttons
 - Free tier Apple sideloading expires every 7 days and needs reinstalling via Xcode
 
 ## Future Plans
-- Google OAuth Sign-in
-- TextFlight or App Store release
+- TestFlight or App Store release
 - Android testing and polish
+- A notes list
+- Backup / export
 
 ## How to set up locally
 Unfold keeps everything on your device, so there is **no backend, no account, and no `.env` file** to set up. Follow these steps in order. Each step says what you should do when it worked. 
@@ -171,7 +186,7 @@ npx expo run:ios
 This generates the `ios/` folder and builds/installs the app via Xcode. You'll need to select a development team under **Signing & Capabilities** in Xcode the first time you build for a physical device. 
 
 ## Notes
-- `NativeTabs` (`expo-router/unstable-native-tabs`) is an experimental APO and only renders on iOS/Android - there's no web fallback for the tab bar.
+- `NativeTabs` (`expo-router/native-tabs`) is an experimental API and only renders on iOS/Android - there's no web fallback for the tab bar.
 - To run a standalone build that doesn't need Metro/your computer running, build with `npx expo run:ios --configuration Release`.
 - With a free Apple Id (no paid Apple developer account), an installed build expires after 7 days and needs to be reinstalled onto your physical device via Xcode.
 - if you have any questions or trouble with setup, do text me on slack or by email so I can help since I may have had the same problem before. 
