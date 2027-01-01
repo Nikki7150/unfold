@@ -15,7 +15,6 @@
       "adaptiveIcon": {
         "backgroundColor": "#8FA28A",
         "foregroundImage": "./assets/images/unfold.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/unfold.png"
       },
       "predictiveBackGestureEnabled": false
