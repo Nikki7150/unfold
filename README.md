@@ -14,7 +14,21 @@ React Native (Expo) iOS app that picks one of your saved Substack articles each 
 Options 2 and 3 share the same setup. Jump to [How to set up locally](#how-to-set-up-locally).
 
 ## Description
+I have been wanting to read more Substack articles ever since I found one amazing enlightening article a few months back. But I never seem to be motivated enough to open the app and read it. And then i forget about it, as per usual, and I just never read it even though i had saved it so I could actually read it becasue I had thought it was an interesting topic. 
 
+So to solve this issue for myself, as I do with other inconveniences in my life, I thought making an app around it would help me. So I went down a rabbit hole, tryingto find a Substack API I could use. But, obviously, they did not have an API, which sent me down another rabbit hole to try and find another method. I found a promising method on Reddit, but then when I introduced it to my brainstorm session Claude for this idea, I realized that it needed a substack website open on your device to do stuff. And obviously, i did not like that. 
+
+After more brainstorming and research, I found out that Substack allows articles to be shared to other apps and that share sheet includes the title and the link. That became the main focus point around which I brainstormed more. After which I decided that I would scrape the html of the article that is shared to my app and find the full article, maybe an author, and the image / cover of the article, if it had one. 
+
+Then I started learning how to properly scrape the html and find exactly what I need. Then I learnt a way to clean the url since it was too long, filled with characters and numbers. I also learned, along the way, that sometimes, you wouldn't get the entire title of the article. So then, after many iterations, I found the code to get the exact title and also get the cover url. 
+
+That was the main app basically done. The main funtionality was entirely this part. To save, show, and produce the article details. After this main part, I learnt how to use the share sheet and connect it to my app and show the details we cleaned up earlier and then save it locally on the device instead of going through the process of saving into a separate database. 
+
+And that finished half the main app. Then I learnt how to use the in-app browser, which is very helpful by the way, and how to set up a check up at the end after exiting that browser so the user could save a little note and mark as read. Pretty simple stuff. Which then lead to streak logic. I brainstormed and searched up some streak logic and also a streak freeze logic that would actually work. 
+
+After that, it was a matter of setting up the streak and connect it to a svg animated fireballs, for UI purposes. And that again led to more UI iterations and bringing the app together with little details, like the moving fire, the article "files" with a paper in them to show that its not read, some more svg stuff for the blobs background and learning how to incorporate the iOS glass effect for my buttons and such.
+
+I had a lot of fun with a lot of these iterations, though they took a lot of tries to figure out and a lot more brainstorming than I am used to but I thought it was fun. I especially had fun with the UI part, thats always my favorite becasue I decide the entire vibe of the app and then according to that, draw the app icon that suits the vibe and the palette. I hope you have an amazing time going through this app. I think its pretty simple but there are still a lot of guidelines below and in the actual app. Ok bye!
 
 ## Features
 - Save from Share sheet - share the article from Safari or Substack app and Unfold adds it to your collections. 
