@@ -4,7 +4,6 @@ import * as SplashScreen from "expo-splash-screen";
 import { useColorScheme } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { AnimatedSplashOverlay } from "@/components/animated-icon";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
   hasNotificationPermission,
@@ -12,9 +11,10 @@ import {
 } from "@/utils/notifications";
 import { useEffect } from "react";
 
-import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen'
-import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory'
-import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts'
+import { useFonts, BethEllen_400Regular } from '@expo-google-fonts/beth-ellen';
+import { GiveYouGlory_400Regular, } from '@expo-google-fonts/give-you-glory';
+import { GrapeNuts_400Regular } from '@expo-google-fonts/grape-nuts';
+import { useSettingsHydrated } from "@/hooks/useSettingsHydrated";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -35,6 +35,11 @@ export default function RootLayout() {
     void setupNotifications();
   }, [reminderHour, reminderMinute]);
 
+  const hydrated = useSettingsHydrated();
+  useEffect(() => {
+    if (hydrated) SplashScreen.hideAsync();
+  }, []);
+
   if (!fontsLoaded) return null;
 
   return (
@@ -43,7 +48,6 @@ export default function RootLayout() {
         <ThemeProvider
           value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
         >
-          <AnimatedSplashOverlay />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
